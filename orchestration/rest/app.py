@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
+from s3_storage import publish_job
 from real_omnivoice import generate as generate_real_omnivoice
 from real_xtts import generate as generate_real_xtts
 from real_chatterbox import generate as generate_real_chatterbox
@@ -300,6 +301,11 @@ def process(jid):
                 archive.writestr(path, content)
 
         tmp.replace(target)
+
+        publish_job(
+            jid, manifest, files, target
+        )
+
         ready = utc()
 
         with db() as c:

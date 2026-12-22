@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "http_status": 200,
+  "http_elapsed_seconds": 5.217625783989206,
+  "audio_duration_seconds": 6.99,
+  "sha256": "a0514ec359b5db6277986b1c3e9fe6741f10d9ce939ac118bb4eafefce56360e",
+  "response_headers": {
+    "date": "Tue, 22 Dec 2026 14:14:23 GMT",
+    "server": "uvicorn",
+    "x-generation-time-sec": "1.363943",
+    "x-request-time-sec": "5.215306",
+    "x-audio-duration-sec": "6.990000",
+    "x-sample-rate": "24000",
+    "x-model": "k2-fsa/OmniVoice",
+    "x-gpu-used": "true",
+    "x-peak-cuda-allocated-mib": "2362.578613",
+    "content-length": "335564",
+    "content-type": "audio/wav",
+    "connection": "close"
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "file": "tests/qualified/real-e2e/test_four_engines_e2e.py",
+    "origin": "A04",
+    "sha256": "9bfbbbaa46dabbf4a9f65e8b4ee5c58d83beac5093117f2431458a9f439d3fe3"
+  },
+  {
+    "file": "tests/qualified/rest-regression/regression.py",
+    "origin": "A05",
+    "sha256": "7f2b670e871df78faea301913840e4e36e9e094d6fb17b2ab648c343471561bc"
+  },
+  {
+    "file": "tests/qualified/rest-regression/rest_fixture.py",
+    "origin": "A05",
+    "sha256": "f6ee07af157437de08cc2c2d8b43ce63f70b93a51a7f53221a8acffa44ab7024"
+  },
+  {
+    "file": "tests/qualified/n8n-integration/generate_workflows.py",
+    "origin": "R4",
+    "sha256": "f0aebe38c88576362e72c3c05b661560d53928df15e97d716daa561efb86fa61"
+  },
+  {
+    "file": "tests/qualified/n8n-integration/verify.py",
+    "origin": "R4",
+    "sha256": "3a6ca868bb184b4b3abbda60fe6163f86623de065a4941128dc0dc8d2caab61d"
+  },
+  {
+    "file": "tests/qualified/n8n-integration/rest_fixture.py",
+    "origin": "R4",
+    "sha256": "f6ee07af157437de08cc2c2d8b43ce63f70b93a51a7f53221a8acffa44ab7024"
+  },
+  {
+    "file": "tests/qualified/n8n-legacy/fixture_servers.py",
+    "origin": "R6",
+    "sha256": "e46843f81bee3c347968586359ddec79df31adf41d5f788df35bf60be7d68874"
+  },
+  {
+    "file": "tests/qualified/n8n-portable/verify_portable.py",
+    "origin": "R8",
+    "sha256": "4e27647798cc1483c3b8e038fe20da158881d663b67e7d8372029ceed7039a01"
+  },
+  {
+    "file": "tests/qualified/n8n-portable/rest_fixture.py",
+    "origin": "R8",
+    "sha256": "f6ee07af157437de08cc2c2d8b43ce63f70b93a51a7f53221a8acffa44ab7024"
+  }
+]

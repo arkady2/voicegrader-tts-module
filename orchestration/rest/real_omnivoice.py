@@ -40,6 +40,9 @@ def generate(url: str, text: str):
                 ),
                 "sample_rate": response.headers.get("X-Sample-Rate"),
                 "model": response.headers.get("X-Model"),
+                "peak_cuda_allocated_mib": response.headers.get("X-Peak-CUDA-Allocated-MiB"),
+                "request_time_sec": response.headers.get("X-Request-Time-Sec"),
+                "gpu_used": response.headers.get("X-GPU-Used"),
             }
     except urllib.error.HTTPError as exc:
         raise RuntimeError(

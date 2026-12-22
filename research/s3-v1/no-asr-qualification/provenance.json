@@ -1,0 +1,42 @@
+[
+  {
+    "file": "research/s3-v1/no-asr-qualification/no-asr-r3.json",
+    "source_evidence": "A07-NO-ASR-R3-20261222-151321",
+    "sha256": "c24b66a82a3decaac5059bc9c7f29085619da53ae8b85aa9ec0a07c88d6a1ce6"
+  },
+  {
+    "file": "research/s3-v1/no-asr-qualification/no-asr-r4.json",
+    "source_evidence": "A07-NO-ASR-R4-20261222-151421",
+    "sha256": "e5ca6bfb3073443fa6e72cc2aa3f34b09d771777d0c2cc4e85fb7665081c9c0d"
+  },
+  {
+    "file": "research/s3-v1/no-asr-qualification/no-asr-r6.json",
+    "source_evidence": "A07-NO-ASR-R6-20261222-151710",
+    "sha256": "f85fda8e574bda3d02b0b36e7aacc51e3eeaff13b103bd57d51d8cad78a6052c"
+  },
+  {
+    "file": "research/s3-v1/no-asr-qualification/metrics-e1.json",
+    "source_evidence": "A07-A05-E1-20261222-152441",
+    "sha256": "db7e58fd1e9555e26f41add08d5fd44ea2624160768ab218d35f9ebc4fd30ccb"
+  },
+  {
+    "file": "research/s3-v1/no-asr-qualification/metrics-e2.json",
+    "source_evidence": "A07-A05-E2-20261222-152612",
+    "sha256": "4ee562319ec066441e937f9912decd6ee25c1a4f65e55a8ffde32e7b8a61772d"
+  },
+  {
+    "file": "research/s3-v1/no-asr-qualification/metrics-e2-manifest.json",
+    "source_evidence": "A07-A05-E2-20261222-152612",
+    "sha256": "515a7f81c63b06fa07ada245cc423e9d148a667c9831ea4184f3b254c48bb9dc"
+  },
+  {
+    "file": "research/s3-v1/no-asr-qualification/metrics-e2-s3-manifest.json",
+    "source_evidence": "A07-A05-E2-20261222-152612",
+    "sha256": "7d8789bdf1a00c1cbe12421213fb493eda5e7fe33a40b560917fac9531523c7d"
+  },
+  {
+    "file": "research/s3-v1/no-asr-qualification/metrics-e2-s3-metadata.json",
+    "source_evidence": "A07-A05-E2-20261222-152612",
+    "sha256": "1ad7195ef96cb3fde4009ccf6b5e7d1add54e62909d8becfd7f49e4eab1433d4"
+  }
+]

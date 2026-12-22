@@ -1,0 +1,62 @@
+[
+  {
+    "artifact": "clean-build-result.json",
+    "source_evidence": "A07-A06-CLEAN-BUILD-20261222-152808",
+    "source_file": "RESULT.json",
+    "sha256": "7fef30b30f6cfdf9e2c709ed7fc96beac93dfceaceb1e1a98b93f6df5db9c19b"
+  },
+  {
+    "artifact": "final-e2e-result.json",
+    "source_evidence": "tts-a07-final-r3-20261222192739",
+    "source_file": "RESULT.json",
+    "sha256": "a0118d52e1e2cb7cdce2780a6086dee993b07e40ee29dc0c68726faf482bcebe"
+  },
+  {
+    "artifact": "generation-metrics.json",
+    "source_evidence": "tts-a07-final-r3-20261222192739",
+    "source_file": "generation-metrics.json",
+    "sha256": "2a04e879d4ecf81267540cbc4084df83f62dd4f9b2c574264472ecdf09a8bdd3"
+  },
+  {
+    "artifact": "s3-inventory.json",
+    "source_evidence": "tts-a07-final-r3-20261222192739",
+    "source_file": "s3-full-inventory.json",
+    "sha256": "01592798a93bb5e095006a7314c142190554dad097c10b778d74b09c9e1b653c"
+  },
+  {
+    "artifact": "s3-config.json",
+    "source_evidence": "tts-a07-final-r3-20261222192739",
+    "source_file": "effective-s3-config.json",
+    "sha256": "eff12a6baa5872793618dc3aceb0bfa4845787d253b87f08667bd2b470034d52"
+  },
+  {
+    "artifact": "omnivoice-asr-log-audit.json",
+    "source_evidence": "tts-a07-final-r3-20261222192739",
+    "source_file": "omnivoice-asr-log-audit.json",
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "artifact": "reference-regression-result.json",
+    "source_evidence": "A07-A08-R2-20261222-193343",
+    "source_file": "RESULT.json",
+    "sha256": "388aec4a2c705e2539a673b202151c0f1f6bc2390e0c741df4a858452b7d71cb"
+  },
+  {
+    "artifact": "reference-regression.py",
+    "source_evidence": "A07-A08-R2-20261222-193343",
+    "source_file": "probe.py",
+    "sha256": "35a924d8ba0a7aa8411224b572d25ab0e54d3dd6d3b5b890838280fde02cfa53"
+  },
+  {
+    "artifact": "release-promotion-result.json",
+    "source_evidence": "A07-A09-20261222-193433",
+    "source_file": "RESULT.json",
+    "sha256": "5c9e92bca9c7864f0d3a1f3fbac9894dea8bc1fb321d6df0f7ce15f9e43982c1"
+  },
+  {
+    "artifact": "release-images.json",
+    "source_evidence": "A07-A09-20261222-193433",
+    "source_file": "release-images.json",
+    "sha256": "273cf32ebfdf46cedecda9a4d59f9e8fc250e2e28715d0fd40eae04a9023445e"
+  }
+]

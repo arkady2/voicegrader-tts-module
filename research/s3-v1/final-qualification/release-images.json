@@ -1,0 +1,44 @@
+{
+  "rest": {
+    "tag": "voicegrader-rest:s3-v1-release",
+    "id": "sha256:0645b8dd5a69d55c1646ebdf45d6d320c0bc52cc08cb4b89539149faadf0ad98",
+    "qualified_id": "sha256:0645b8dd5a69d55c1646ebdf45d6d320c0bc52cc08cb4b89539149faadf0ad98",
+    "verified": true,
+    "rollback_tag": "voicegrader-rest:s3-v1-rollback-20261222-193433"
+  },
+  "piper": {
+    "tag": "voicegrader-piper:s3-v1-release",
+    "id": "sha256:0b5d2b9c307fef3f2c6d001a71968ea82686d76ec5b5d333f944d8a2fff18979",
+    "qualified_id": "sha256:0b5d2b9c307fef3f2c6d001a71968ea82686d76ec5b5d333f944d8a2fff18979",
+    "verified": true,
+    "rollback_tag": "voicegrader-piper:s3-v1-rollback-20261222-193433"
+  },
+  "xtts": {
+    "tag": "voicegrader-xtts:s3-v1-release",
+    "id": "sha256:afa4c1748c8dd2033b5858ef018cef84190b292b3e2f4f2fa61e0c79f79c9a72",
+    "qualified_id": "sha256:afa4c1748c8dd2033b5858ef018cef84190b292b3e2f4f2fa61e0c79f79c9a72",
+    "verified": true,
+    "rollback_tag": "voicegrader-xtts:s3-v1-rollback-20261222-193433"
+  },
+  "chatterbox": {
+    "tag": "voicegrader-chatterbox:s3-v1-release",
+    "id": "sha256:9324ae8d6897e73d65fae8afbeafad5633e88e673ec9d8fa806ad0364a902c72",
+    "qualified_id": "sha256:9324ae8d6897e73d65fae8afbeafad5633e88e673ec9d8fa806ad0364a902c72",
+    "verified": true,
+    "rollback_tag": "voicegrader-chatterbox:s3-v1-rollback-20261222-193433"
+  },
+  "omnivoice": {
+    "tag": "voicegrader-omnivoice:s3-v1-release",
+    "id": "sha256:e356a4b06318adb23c5fa480198dffd54c8cbf0924e86125bc7fe484f034b7bb",
+    "qualified_id": "sha256:e356a4b06318adb23c5fa480198dffd54c8cbf0924e86125bc7fe484f034b7bb",
+    "verified": true,
+    "rollback_tag": "voicegrader-omnivoice:s3-v1-rollback-20261222-193433"
+  },
+  "minio": {
+    "tag": "voicegrader-minio:s3-v1-release",
+    "id": "sha256:61da824eb22be707c4fc831fbcd6d6f4d71851856f8537b11cf16cbc53fb4702",
+    "qualified_id": "sha256:61da824eb22be707c4fc831fbcd6d6f4d71851856f8537b11cf16cbc53fb4702",
+    "verified": true,
+    "rollback_tag": null
+  }
+}

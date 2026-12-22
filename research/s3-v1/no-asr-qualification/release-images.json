@@ -1,0 +1,35 @@
+{
+  "release": "s3-v1",
+  "images": {
+    "rest": {
+      "tag": "voicegrader-rest:s3-v1-release",
+      "image_id": "sha256:14a2ea0109dd4e4c5a4ff796775095f408ebfa89a783d9baa159f5943832df9b"
+    },
+    "omnivoice": {
+      "tag": "voicegrader-omnivoice:s3-v1-release",
+      "image_id": "sha256:81a467e95221a7d0b2bf10d24bdc9008e20fbdcbc1648108ee503f3c0ccf55aa"
+    },
+    "piper": {
+      "tag": "voicegrader-piper:s3-v1-release",
+      "image_id": "sha256:6f540f87fc04a2b7e240838c643958b9ec3cf8685517d8eab012eafbed24c628"
+    },
+    "xtts": {
+      "tag": "voicegrader-xtts:s3-v1-release",
+      "image_id": "sha256:74c3610bd5a27d5310d785f83dff932916dd9709f9ac68ca5836211a59e9ad5a"
+    },
+    "chatterbox": {
+      "tag": "voicegrader-chatterbox:s3-v1-release",
+      "image_id": "sha256:02a092ec9d14c9dcd6c282fd0cc267b928760e63e14db4d13f9c92ceb827d79b"
+    }
+  },
+  "minio_image": {
+    "tag": "voicegrader-minio:source-20250422",
+    "image_id": "sha256:666d656676c2272f2ed62951ad119e3e97516dccc77ba5de8b131da82ec6a040"
+  },
+  "omnivoice_asr_enabled": false,
+  "omnivoice_rest_num_step": 16,
+  "real_metrics_qualification": "PASS",
+  "clean_build_verified": false,
+  "final_n8n_qualification": "PENDING",
+  "git_publication": "PENDING"
+}

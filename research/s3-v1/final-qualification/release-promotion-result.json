@@ -1,0 +1,16 @@
+{
+  "stage": "A07-A09",
+  "result": "PASS",
+  "failure": null,
+  "qualified_release_images": 6,
+  "clean_build_verified": true,
+  "real_e2e_verified": true,
+  "custom_reference_regression_verified": true,
+  "previous_images_preserved": true,
+  "existing_containers_unchanged": true,
+  "build_performed": false,
+  "gpu_used": false,
+  "push_performed": false,
+  "a07_closed": false,
+  "first_pass_5": "0/5"
+}

@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "legacy_direct_http": "PASS",
+  "real_rest_synthesis": "PASS",
+  "reference_transcript_in_request": false,
+  "s3_objects_verified": 4,
+  "audio_duration_seconds": 7.28,
+  "generation_metrics": {
+    "generation_time_sec": "0.375867",
+    "audio_duration_sec": "7.280000",
+    "sample_rate": "24000",
+    "model": "k2-fsa/OmniVoice",
+    "peak_cuda_allocated_mib": "2362.578613",
+    "request_time_sec": "0.379656",
+    "gpu_used": "true",
+    "frames": 174720,
+    "duration_verified_sec": 7.28
+  },
+  "wav_sha256": "c831e696770d7ee6cda371e215cd2e8d35217226d72d2bfdb44ad79d28540492",
+  "metrics_rest_s3_integrity": "PASS",
+  "peak_cuda_allocated_mib": 2362.578613,
+  "generation_time_sec": 0.375867,
+  "request_time_sec": 0.379656,
+  "rtf": 0.051630082417582414,
+  "num_step": 16,
+  "rest_image_id": "sha256:14a2ea0109dd4e4c5a4ff796775095f408ebfa89a783d9baa159f5943832df9b",
+  "omnivoice_image_id": "sha256:81a467e95221a7d0b2bf10d24bdc9008e20fbdcbc1648108ee503f3c0ccf55aa",
+  "existing_containers_unchanged": true,
+  "first_pass_5": "0/5"
+}

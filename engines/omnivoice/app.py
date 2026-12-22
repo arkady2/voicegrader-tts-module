@@ -23,8 +23,12 @@ ENGINE_NAME = os.getenv("ENGINE_NAME", "omnivoice")
 ENGINE_DISPLAY_NAME = os.getenv("ENGINE_DISPLAY_NAME", "OmniVoice")
 OMNIVOICE_MODEL_ID = os.getenv("OMNIVOICE_MODEL_ID", "k2-fsa/OmniVoice")
 OMNIVOICE_DEVICE = os.getenv("OMNIVOICE_DEVICE", "cuda:0")
+OMNIVOICE_MODEL_PATH = os.getenv("OMNIVOICE_MODEL_PATH", "").strip()
 OMNIVOICE_SPEAKER_WAV = os.getenv("OMNIVOICE_SPEAKER_WAV", "/voices/Arek.wav")
+OMNIVOICE_REF_TEXT_FILE = os.getenv("OMNIVOICE_REF_TEXT_FILE", "/voices/Arek.ref.txt")
 OMNIVOICE_REF_TEXT = os.getenv("OMNIVOICE_REF_TEXT", "").strip() or None
+if not OMNIVOICE_REF_TEXT and Path(OMNIVOICE_REF_TEXT_FILE).is_file():
+    OMNIVOICE_REF_TEXT = Path(OMNIVOICE_REF_TEXT_FILE).read_text(encoding="utf-8").strip() or None
 OMNIVOICE_PRELOAD_MODEL = os.getenv("OMNIVOICE_PRELOAD_MODEL", "false").lower() in {"1", "true", "yes", "on"}
 OMNIVOICE_NUM_STEP = int(os.getenv("OMNIVOICE_NUM_STEP", "32"))
 OMNIVOICE_SPEED = float(os.getenv("OMNIVOICE_SPEED", "1.0"))
@@ -143,11 +147,31 @@ def load_model():
         from omnivoice import OmniVoice
 
         started = time.perf_counter()
-        _model = OmniVoice.from_pretrained(
-            OMNIVOICE_MODEL_ID,
+        model_source = OMNIVOICE_MODEL_PATH or OMNIVOICE_MODEL_ID
+
+        if OMNIVOICE_MODEL_PATH and not Path(model_source).is_dir():
+            raise RuntimeError("Configured OmniVoice snapshot does not exist")
+
+        def reject_asr(*args, **kwargs):
+            raise RuntimeError("ASR is disabled in TTSCompare")
+
+        OmniVoice.load_asr_model = reject_asr
+        OmniVoice.transcribe = reject_asr
+
+        candidate = OmniVoice.from_pretrained(
+            model_source,
             device_map=OMNIVOICE_DEVICE,
             dtype=torch.float16,
+            load_asr=False,
         )
+
+
+        torch.cuda.synchronize()
+
+        if candidate._asr_pipe is not None:
+            raise RuntimeError("Unexpected ASR initialization")
+
+        _model = candidate
         _model_loaded_at = time.perf_counter() - started
         return _model
 
@@ -160,7 +184,9 @@ def resolve_generation_settings(payload: TTSGenerateRequest) -> Dict[str, Any]:
     metadata = payload.metadata or {}
 
     ref_audio = str(metadata.get("ref_audio") or OMNIVOICE_SPEAKER_WAV)
-    ref_text = metadata.get("ref_text") or OMNIVOICE_REF_TEXT
+    ref_text = metadata.get("ref_text")
+    if not ref_text and Path(ref_audio).resolve() == Path(OMNIVOICE_SPEAKER_WAV).resolve():
+        ref_text = OMNIVOICE_REF_TEXT
     num_step = int(metadata.get("num_step", OMNIVOICE_NUM_STEP))
     speed = float(metadata.get("speed", OMNIVOICE_SPEED))
 
@@ -197,20 +223,29 @@ def synthesize_to_file(
         "speed": speed,
     }
     if language_id:
-        kwargs["language_id"] = language_id
+        kwargs["language"] = language_id
+    if not ref_audio and not instruct:
+        ref_audio = OMNIVOICE_SPEAKER_WAV
     if ref_audio:
         ref_path = Path(ref_audio)
+        if not ref_text and ref_path.resolve() == Path(OMNIVOICE_SPEAKER_WAV).resolve():
+            ref_text = OMNIVOICE_REF_TEXT
         if not ref_path.is_file():
             raise FileNotFoundError(f"Nie znaleziono pliku referencyjnego: {ref_audio}")
         kwargs["ref_audio"] = str(ref_path)
-        if ref_text:
-            kwargs["ref_text"] = ref_text
+        if not isinstance(ref_text, str) or not ref_text.strip():
+            raise ValueError("Reference transcript is required; automatic ASR is disabled")
+        kwargs["ref_text"] = ref_text.strip()
     elif instruct:
         kwargs["instruct"] = instruct
 
     started = time.perf_counter()
     with _infer_lock:
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
         audio_list = model.generate(**kwargs)
+        torch.cuda.synchronize()
+        peak_cuda_allocated_mib = torch.cuda.max_memory_allocated() / 1024**2
     elapsed_sec = time.perf_counter() - started
 
     if not audio_list:
@@ -227,7 +262,9 @@ def synthesize_to_file(
         format="WAV",
         subtype="PCM_16",
     )
-    return elapsed_sec, audio_info(wav_path)
+    info = audio_info(wav_path)
+    info["peak_cuda_allocated_mib"] = peak_cuda_allocated_mib
+    return elapsed_sec, info
 
 
 @app.on_event("startup")
@@ -417,5 +454,7 @@ async def generate_direct(req: DirectGenerateRequest) -> Response:
         "X-Audio-Duration-Sec": f"{float(info.get('duration_sec') or 0.0):.6f}",
         "X-Sample-Rate": str(info.get("sample_rate") or OMNIVOICE_SAMPLE_RATE),
         "X-Model": OMNIVOICE_MODEL_ID,
+        "X-GPU-Used": "true",
+        "X-Peak-CUDA-Allocated-MiB": f"{info['peak_cuda_allocated_mib']:.6f}",
     }
     return Response(content=wav_bytes, media_type="audio/wav", headers=headers)

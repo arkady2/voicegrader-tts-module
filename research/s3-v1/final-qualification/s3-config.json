@@ -1,0 +1,6 @@
+{
+  "TTS_S3_ENABLED": "true",
+  "TTS_S3_PREFIX": "a07",
+  "S3_BUCKET": "ttscompare-final",
+  "S3_ENDPOINT": "http://minio:9000"
+}

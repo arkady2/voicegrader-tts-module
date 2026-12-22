@@ -1,0 +1,20 @@
+{
+  "stage": "S3-V1-A06",
+  "revision": "R8",
+  "r4_dynamic_scenarios_passed": 5,
+  "r6_legacy_contracts_passed": 4,
+  "r6_legacy_wav_nodes_passed": 4,
+  "r7_configuration": "PASS",
+  "portable_dynamic_execution": "PASS",
+  "portable_executions_passed": 2,
+  "automatic_request_ids": "PASS",
+  "job_isolation": "PASS",
+  "archive_integrity": "PASS",
+  "s3_integrity": "PASS",
+  "s3_objects_verified": 8,
+  "fixture_mode": true,
+  "gpu_used": false,
+  "repository_workflow_installed": true,
+  "stage_closed": true,
+  "first_pass_5": "0/5"
+}

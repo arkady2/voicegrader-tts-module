@@ -17,6 +17,7 @@ COPY --chmod=0644 app.py \
      real_xtts.py \
      real_chatterbox.py \
      real_piper.py \
+     s3_storage.py \
      /app/
 
 EXPOSE 8080

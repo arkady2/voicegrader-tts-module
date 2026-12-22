@@ -1,0 +1,21 @@
+{
+  "stage": "A07-A11",
+  "result": "PASS",
+  "a07_closed": true,
+  "closure_scope": "Technical qualification on the qualification host",
+  "qualified_release_images": 6,
+  "real_tts_engines": 4,
+  "s3_objects_verified": 10,
+  "clean_build_verified": true,
+  "real_portable_e2e_verified": true,
+  "custom_reference_regression_verified": true,
+  "documentation_reconciled": true,
+  "qualification_integrity_verifier_extended": true,
+  "fresh_host_model_acquisition_verified": false,
+  "independent_external_deployment_verified": false,
+  "bitwise_reproducibility_verified": false,
+  "final_license_review_completed": false,
+  "git_commit_created": false,
+  "push_performed": false,
+  "first_pass_5": "0/5"
+}

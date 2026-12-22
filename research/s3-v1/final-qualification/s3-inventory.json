@@ -1,0 +1,42 @@
+[
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/archive.zip",
+    "bytes": 1143640
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/chatterbox/file-000003/metadata.json",
+    "bytes": 1146
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/chatterbox/file-000003/output.wav",
+    "bytes": 332204
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/manifest.json",
+    "bytes": 6845
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/omnivoice/file-000004/metadata.json",
+    "bytes": 845
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/omnivoice/file-000004/output.wav",
+    "bytes": 339404
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/piper/file-000001/metadata.json",
+    "bytes": 1311
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/piper/file-000001/output.wav",
+    "bytes": 281132
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/xtts/file-000002/metadata.json",
+    "bytes": 766
+  },
+  {
+    "key": "a07/job-68a64d05f1d443ecaa968f07813c8e71/xtts/file-000002/output.wav",
+    "bytes": 423468
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "services": {
+    "omnivoice": {
+      "image": "voicegrader-omnivoice:s3-v1-release",
+      "build": {
+        "context": "./engines/omnivoice",
+        "dockerfile": "Dockerfile.s3-v1"
+      },
+      "pull_policy": "never",
+      "restart": "no",
+      "deploy": {
+        "resources": {
+          "reservations": {
+            "devices": [
+              {
+                "driver": "nvidia",
+                "device_ids": [
+                  "${TTS_GPU_DEVICE:-0}"
+                ],
+                "capabilities": [
+                  "gpu"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${TTS_HF_DIR:-./assets/hf}/hub/models--k2-fsa--OmniVoice",
+          "target": "/models/omnivoice",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${TTS_REFERENCE_WAV:-./assets/voices/Arek.wav}",
+          "target": "/voices/Arek.wav",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${TTS_REFERENCE_TEXT:-./assets/voices/Arek.ref.txt}",
+          "target": "/voices/Arek.ref.txt",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "environment": {
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "OMP_NUM_THREADS": "${TTS_CPU_THREADS:-4}",
+        "HF_HOME": "/tmp/hf",
+        "OMNIVOICE_MODEL_ID": "k2-fsa/OmniVoice",
+        "OMNIVOICE_DEVICE": "cuda:0",
+        "OMNIVOICE_MODEL_PATH": "/models/omnivoice/snapshots/c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+        "OMNIVOICE_SPEAKER_WAV": "/voices/Arek.wav",
+        "OMNIVOICE_REF_TEXT": "${OMNIVOICE_REF_TEXT:-}",
+        "OMNIVOICE_PRELOAD_MODEL": "false",
+        "OMNIVOICE_NUM_STEP": "${OMNIVOICE_NUM_STEP:-32}",
+        "OMNIVOICE_SPEED": "${OMNIVOICE_SPEED:-1.0}",
+        "OMNIVOICE_REF_TEXT_FILE": "/voices/Arek.ref.txt"
+      }
+    },
+    "ttscompare-rest": {
+      "environment": {
+        "RLHF_OMNIVOICE_URL": "http://omnivoice:8000"
+      },
+      "depends_on": {
+        "omnivoice": {
+          "condition": "service_started"
+        }
+      }
+    }
+  }
+}

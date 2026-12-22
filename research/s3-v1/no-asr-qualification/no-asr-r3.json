@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "asr_loaded": false,
+  "model_load_seconds": 1.671629320946522,
+  "generation_seconds": 1.377814434003085,
+  "audio_duration_seconds": 6.99,
+  "rtf": 0.19711222231803788,
+  "peak_cuda_allocated_mib": 2362.57861328125,
+  "peak_cuda_reserved_mib": 2494.0
+}

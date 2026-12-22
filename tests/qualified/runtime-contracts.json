@@ -1,0 +1,124 @@
+[
+  {
+    "file": "tests/qualified/real-e2e/test_four_engines_e2e.py",
+    "environment_variable_candidates": [
+      "NONE",
+      "PASS",
+      "REAL_ONLY",
+      "S3_ACCESS_KEY",
+      "S3_BUCKET",
+      "S3_ENDPOINT",
+      "S3_REGION",
+      "S3_SECRET_KEY",
+      "TTS_S3_PREFIX"
+    ],
+    "absolute_path_literals": [
+      "/",
+      "/archive",
+      "/archive.zip",
+      "/evidence",
+      "/health",
+      "/manifest.json",
+      "/metadata.json",
+      "/output.wav",
+      "/v1/capabilities",
+      "/v1/jobs",
+      "/v1/jobs/",
+      "/v1/results/"
+    ]
+  },
+  {
+    "file": "tests/qualified/rest-regression/regression.py",
+    "environment_variable_candidates": [
+      "ACCESS",
+      "BUCKET",
+      "FAIL",
+      "PASS",
+      "SECRET"
+    ],
+    "absolute_path_literals": [
+      "/11",
+      "/a05",
+      "/archive",
+      "/health",
+      "/v1/capabilities",
+      "/v1/jobs",
+      "/v1/jobs/",
+      "/v1/jobs/nonexistent-a05",
+      "/v1/results/"
+    ]
+  },
+  {
+    "file": "tests/qualified/rest-regression/rest_fixture.py",
+    "environment_variable_candidates": [],
+    "absolute_path_literals": [
+      "/a05/fixture-piper.wav"
+    ]
+  },
+  {
+    "file": "tests/qualified/n8n-integration/generate_workflows.py",
+    "environment_variable_candidates": [
+      "POST"
+    ],
+    "absolute_path_literals": []
+  },
+  {
+    "file": "tests/qualified/n8n-integration/verify.py",
+    "environment_variable_candidates": [
+      "ACCESS",
+      "BUCKET",
+      "PREFIX",
+      "SECRET"
+    ],
+    "absolute_path_literals": [
+      "/",
+      "/archive",
+      "/archive.zip",
+      "/evidence",
+      "/manifest.json",
+      "/piper/file-000001/metadata.json",
+      "/piper/file-000001/output.wav"
+    ]
+  },
+  {
+    "file": "tests/qualified/n8n-integration/rest_fixture.py",
+    "environment_variable_candidates": [],
+    "absolute_path_literals": [
+      "/a05/fixture-piper.wav"
+    ]
+  },
+  {
+    "file": "tests/qualified/n8n-legacy/fixture_servers.py",
+    "environment_variable_candidates": [
+      "FAIL",
+      "PASS"
+    ],
+    "absolute_path_literals": [
+      "/evidence",
+      "/generate"
+    ]
+  },
+  {
+    "file": "tests/qualified/n8n-portable/verify_portable.py",
+    "environment_variable_candidates": [
+      "ACCESS",
+      "BUCKET",
+      "PREFIX",
+      "SECRET"
+    ],
+    "absolute_path_literals": [
+      "/",
+      "/archive",
+      "/evidence",
+      "/health",
+      "/v1/results/"
+    ]
+  },
+  {
+    "file": "tests/qualified/n8n-portable/rest_fixture.py",
+    "environment_variable_candidates": [],
+    "absolute_path_literals": [
+      "/a05/fixture-piper.wav"
+    ]
+  }
+]

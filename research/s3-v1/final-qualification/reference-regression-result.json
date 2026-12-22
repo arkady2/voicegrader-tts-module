@@ -1,0 +1,12 @@
+{
+  "stage": "A07-A08-R2",
+  "result": "PASS",
+  "image_id": "sha256:e356a4b06318adb23c5fa480198dffd54c8cbf0924e86125bc7fe484f034b7bb",
+  "gpu_used": false,
+  "mocked_model_regression": true,
+  "custom_reference_validation_passed": true,
+  "source_modified": false,
+  "release_tags_modified": false,
+  "a07_closed": false,
+  "first_pass_5": "0/5"
+}

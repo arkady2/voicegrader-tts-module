@@ -1,0 +1,287 @@
+{
+  "id": "ttscompareRestS3",
+  "name": "TTSCompare - REST and optional S3",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d34a3f84-b872-446b-b55d-617a9457b0c1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "10031c61-8d45-4421-bdcb-fb66ec979fe6",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// TTSCompare configuration.\n// Change only this section for a different deployment.\n\nconst config = {\n  base_url: 'http://ttscompare-rest:8000',\n  request_id: '',\n  language: 'pl',\n  audio_format: 'wav',\n  archive_format: 'zip',\n  items: [\n    {\n      item_id: 'item-001',\n      engine: 'piper',\n      voice_id: 'pl_PL-gosia-medium',\n      text: 'Test integracji n8n i MinIO.'\n    }\n  ]\n};\n\nconst baseUrl = config.base_url.replace(/\\/+$/, '');\n\nif (!/^https?:\\/\\//i.test(baseUrl)) {\n  throw new Error('Invalid REST base URL');\n}\n\nif (!Array.isArray(config.items) || !config.items.length) {\n  throw new Error('At least one TTS item is required');\n}\n\nconst executionId = String($execution.id || '');\n\nif (!config.request_id && !executionId) {\n  throw new Error('Missing n8n execution ID');\n}\n\nconst requestId = config.request_id ||\n  'ttscompare-' + executionId + '-' + Date.now();\n\nreturn [{\n  json: {\n    base_url: baseUrl,\n    request: {\n      request_id: requestId,\n      language: config.language,\n      audio_format: config.audio_format,\n      archive_format: config.archive_format,\n      items: config.items\n    }\n  }\n}];"
+      }
+    },
+    {
+      "id": "03b85d87-31a1-4211-be30-58f5121d2259",
+      "name": "Submit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.base_url + '/v1/jobs' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "6bf0ec99-716b-4d5a-b24a-d1644d6a71cb",
+      "name": "Poll status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "url": "={{ $('Configuration').first().json.base_url + '/v1/jobs/' + $('Submit').first().json.job_id }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "af121008-be20-40bb-9a7a-41a5f3e8fee0",
+      "name": "Check status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "jsCode": "\nconst status = $input.first().json;\nconst terminal = [\n  'completed',\n  'completed_with_failures',\n  'failed'\n].includes(status.status);\n\nif (!terminal && $runIndex >= 180) {\n  throw new Error('TTS job polling timeout');\n}\n\nreturn [{\n  json: {\n    ...status,\n    terminal,\n    poll_attempt: $runIndex + 1\n  }\n}];\n"
+      }
+    },
+    {
+      "id": "422df9c4-e90c-4fe5-9113-2868556e4edc",
+      "name": "Terminal?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "820991d5-d044-4562-9061-2e02a4927382",
+              "leftValue": "={{ $json.terminal }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "75733d65-18fa-48f6-abc8-fecb1c2ae7d6",
+      "name": "Poll delay",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        220
+      ],
+      "parameters": {
+        "jsCode": "\nawait new Promise(resolve => setTimeout(resolve, 1000));\nreturn $input.all();\n"
+      }
+    },
+    {
+      "id": "8b5f5e42-34fe-49bb-b8f5-ff2363ee3794",
+      "name": "Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "\nconst result = $input.first().json;\nif (result.status !== 'completed') {\n  throw new Error(\n    'TTS_JOB_FAILED:' + JSON.stringify(result)\n  );\n}\nif (!result.archive_url || !result.sha256) {\n  throw new Error('Missing completed archive metadata');\n}\nreturn [{json: result}];\n"
+      }
+    },
+    {
+      "id": "aa4bef37-d087-486d-8de2-ccf9bd1becd9",
+      "name": "Download archive",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        -100
+      ],
+      "parameters": {
+        "url": "={{ $('Configuration').first().json.base_url + '/v1/results/' + $json.job_id + '/archive' }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "archive"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2a5b3fc7-736a-4286-a890-614275ff05b4",
+      "name": "Verify binary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "\nconst item = $input.first();\nconst buffer = await this.helpers.getBinaryDataBuffer(\n  0, 'archive'\n);\nconst status = $('Result').first().json;\n\nif (buffer.length !== status.byte_size) {\n  throw new Error('Archive byte size mismatch');\n}\n\nreturn [{\n  json: {\n    ...status,\n    archive_base64: buffer.toString('base64'),\n    n8n_archive_bytes: buffer.length\n  }\n}];\n"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration": {
+      "main": [
+        [
+          {
+            "node": "Submit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit": {
+      "main": [
+        [
+          {
+            "node": "Poll status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll status": {
+      "main": [
+        [
+          {
+            "node": "Check status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check status": {
+      "main": [
+        [
+          {
+            "node": "Terminal?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll delay": {
+      "main": [
+        [
+          {
+            "node": "Poll status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result": {
+      "main": [
+        [
+          {
+            "node": "Download archive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download archive": {
+      "main": [
+        [
+          {
+            "node": "Verify binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Terminal?": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Poll delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

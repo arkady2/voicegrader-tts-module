@@ -1,0 +1,68 @@
+[
+  {
+    "id": "A05-01",
+    "name": "S3 disabled",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-02",
+    "name": "S3 enabled",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-03",
+    "name": "MinIO unavailable",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-04",
+    "name": "Invalid credentials",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-05",
+    "name": "Missing bucket",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-06",
+    "name": "No false completed",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-07",
+    "name": "Idempotency",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-08",
+    "name": "Job isolation",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-09",
+    "name": "Engine unavailable",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-10",
+    "name": "Data integrity",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "id": "A05-11",
+    "name": "REST contract",
+    "result": "PASS",
+    "detail": ""
+  }
+]

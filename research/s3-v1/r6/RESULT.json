@@ -1,0 +1,64 @@
+{
+  "stage": "S3-V1-A06",
+  "revision": "R6",
+  "legacy_workflow_unmodified": true,
+  "legacy_execution": "PASS",
+  "engine_http_contracts_passed": 4,
+  "wav_nodes_passed": 4,
+  "fixture_mode": true,
+  "real_synthesis_during_test": false,
+  "gpu_used": false,
+  "r4_dynamic_scenarios_passed": 5,
+  "portable_workflow": "PENDING",
+  "stage_closed": false,
+  "first_pass_5": "0/5",
+  "requests": [
+    {
+      "engine": "omnivoice",
+      "request": {
+        "text": "To jest test wsp\u00f3lnych silnik\u00f3w TTSCompare na serwerze TASK.",
+        "language_id": "pl"
+      },
+      "bytes": 330764,
+      "sha256": "5d6e11150df718720688f0aa0a41892086ccc9199dfb6fbbe46c88f3cd9863f1",
+      "fixture": true,
+      "status": "PASS"
+    },
+    {
+      "engine": "xtts",
+      "request": {
+        "text": "To jest test wsp\u00f3lnych silnik\u00f3w TTSCompare na serwerze TASK.",
+        "language_id": "pl",
+        "voice_id": "Arek"
+      },
+      "bytes": 389676,
+      "sha256": "596e69daf817c5fa73351a7ea6ec7de5b474c961076f3cd1eab9c38341fb8747",
+      "fixture": true,
+      "status": "PASS"
+    },
+    {
+      "engine": "chatterbox",
+      "request": {
+        "text": "To jest test wsp\u00f3lnych silnik\u00f3w TTSCompare na serwerze TASK.",
+        "language_id": "pl",
+        "voice_id": "Arek"
+      },
+      "bytes": 385964,
+      "sha256": "055589a66b388c3751bceffd1c7d64ffbb9f1a7573c070690d2aabead99fd14a",
+      "fixture": true,
+      "status": "PASS"
+    },
+    {
+      "engine": "piper",
+      "request": {
+        "text": "To jest test wsp\u00f3lnych silnik\u00f3w TTSCompare na serwerze TASK.",
+        "language_id": "pl",
+        "voice_id": "pl_PL-gosia-medium"
+      },
+      "bytes": 285740,
+      "sha256": "db378fc092a11a9fd100ce39b5e774a2aae094a5c77c56800f2242cd609ab387",
+      "fixture": true,
+      "status": "PASS"
+    }
+  ]
+}

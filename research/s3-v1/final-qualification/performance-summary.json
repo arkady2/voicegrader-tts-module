@@ -1,0 +1,30 @@
+[
+  {
+    "engine": "piper",
+    "audio_duration_s": 6.373877551020408,
+    "generation_time_s": 0.274334,
+    "rtf": 0.04304036244877049,
+    "peak_cuda_allocated_mib": null
+  },
+  {
+    "engine": "xtts",
+    "audio_duration_s": 8.821333333333333,
+    "generation_time_s": 2.723681,
+    "rtf": 0.3087606937726723,
+    "peak_cuda_allocated_mib": 2041.05
+  },
+  {
+    "engine": "chatterbox",
+    "audio_duration_s": 6.92,
+    "generation_time_s": 15.510264,
+    "rtf": 2.2413676300578036,
+    "peak_cuda_allocated_mib": 3322.23
+  },
+  {
+    "engine": "omnivoice",
+    "audio_duration_s": 7.07,
+    "generation_time_s": 1.036466,
+    "rtf": 0.1466005657708628,
+    "peak_cuda_allocated_mib": 2362.578613
+  }
+]

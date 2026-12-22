@@ -1,0 +1,61 @@
+{
+  "schema_version": "1",
+  "producer_mode": "REAL_ONLY",
+  "real_tts_succeeded": 1,
+  "job_id": "job-e45330831d1544f696d4e92098985fca",
+  "request_id": "noasr-r6-1797949580551612003",
+  "status": "completed",
+  "items_total": 1,
+  "items_succeeded": 1,
+  "items_failed": 0,
+  "items": [
+    {
+      "item_id": "omnivoice-001",
+      "engine": "omnivoice",
+      "voice_id": "Arek",
+      "engine_version": "REAL_OMNIVOICE_0.3.0",
+      "real_tts_attempted": true,
+      "real_tts": true,
+      "status": "success",
+      "file": "audio/file-000001.wav",
+      "generation_metrics": {
+        "generation_time_sec": "0.375867",
+        "audio_duration_sec": "7.280000",
+        "sample_rate": "24000",
+        "model": "k2-fsa/OmniVoice",
+        "peak_cuda_allocated_mib": "2362.578613",
+        "request_time_sec": "0.379656",
+        "gpu_used": "true",
+        "frames": 174720,
+        "duration_verified_sec": 7.28
+      },
+      "bytes": 349484,
+      "sha256": "c831e696770d7ee6cda371e215cd2e8d35217226d72d2bfdb44ad79d28540492",
+      "error": null
+    }
+  ],
+  "storage": {
+    "backend": "s3",
+    "archive": {
+      "uri": "s3://ttscompare/noasr/job-e45330831d1544f696d4e92098985fca/archive.zip",
+      "bytes": 282289,
+      "sha256": "56634c268e849f63e86176cdd96777c1ec0bd8d3c9f90a1ce60143296487c805"
+    },
+    "artifacts": [
+      {
+        "item_id": "omnivoice-001",
+        "engine": "omnivoice",
+        "audio": {
+          "uri": "s3://ttscompare/noasr/job-e45330831d1544f696d4e92098985fca/omnivoice/file-000001/output.wav",
+          "bytes": 349484,
+          "sha256": "c831e696770d7ee6cda371e215cd2e8d35217226d72d2bfdb44ad79d28540492"
+        },
+        "metadata": {
+          "uri": "s3://ttscompare/noasr/job-e45330831d1544f696d4e92098985fca/omnivoice/file-000001/metadata.json",
+          "bytes": 840,
+          "sha256": "1ad7195ef96cb3fde4009ccf6b5e7d1add54e62909d8becfd7f49e4eab1433d4"
+        }
+      }
+    ]
+  }
+}

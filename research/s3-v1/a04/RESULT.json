@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "job_id": "job-e4e45d3ef41e46b08f5600827e76c2e7",
+  "real_engines": 4,
+  "gpu_engines_expected": 3,
+  "gpu_engines_verified_by_rest_metrics": 2,
+  "omnivoice_gpu_verification": "PASS",
+  "cpu_engines": 1,
+  "wav_files": 4,
+  "s3_objects": 10,
+  "archive_sha256": "e968d84ea0e1a5faeb0431219dbe47fb7f63aa9a03400dd903f0cef7f88881c9",
+  "metrics": {
+    "piper": {
+      "generation_metrics": {
+        "model": "pl_PL-gosia-medium",
+        "model_sha256": "38f66464240ed74f186e6b7dc13c6e3b22e023426299f25c2b3cc9dfa9373fbc",
+        "model_type": "piper-onnx",
+        "model_device": "cpu",
+        "language": "pl_PL",
+        "voice": "pl_PL-gosia-medium",
+        "speaker_wav_used": false,
+        "gpu_used": false,
+        "sample_rate": 22050,
+        "channels": 1,
+        "generation_time_sec": "0.218879",
+        "cpu_generation_sec": 6.671145,
+        "model_load_sec": 0.286055,
+        "process_peak_rss_mib": 261.04,
+        "audio_duration_sec": "6.478367346938776",
+        "duration_verified_sec": 6.478367,
+        "rtf": 0.033786,
+        "noise_scale": 0.667,
+        "length_scale": 1.0,
+        "noise_w_scale": 0.8,
+        "sha256_provider": "db378fc092a11a9fd100ce39b5e774a2aae094a5c77c56800f2242cd609ab387"
+      },
+      "duration_sec": 6.478367346938776,
+      "sample_rate": 22050,
+      "frames": 142848,
+      "peak_pcm16": 32767,
+      "bytes": 285740,
+      "sha256": "db378fc092a11a9fd100ce39b5e774a2aae094a5c77c56800f2242cd609ab387"
+    },
+    "xtts": {
+      "generation_metrics": {
+        "model": "xtts_v2",
+        "generation_time_sec": "2.525913",
+        "audio_duration_sec": "8.117333",
+        "sample_rate": "24000",
+        "model_load_sec": "10.592456",
+        "peak_cuda_allocated_mib": "2026.17",
+        "duration_verified_sec": 8.117333
+      },
+      "duration_sec": 8.117333333333333,
+      "sample_rate": 24000,
+      "frames": 194816,
+      "peak_pcm16": 29861,
+      "bytes": 389676,
+      "sha256": "596e69daf817c5fa73351a7ea6ec7de5b474c961076f3cd1eab9c38341fb8747"
+    },
+    "chatterbox": {
+      "generation_metrics": {
+        "model": "chatterbox-multilingual-v2",
+        "model_snapshot": "05e904af2b5c7f8e482687a9d7336c5c824467d9",
+        "language": "pl",
+        "voice": "Arek",
+        "watermark_enabled": false,
+        "watermark_implementation": "NoOpWatermarker",
+        "chinese_segmenter": "skipped_pl_only",
+        "generation_time_sec": "16.025876",
+        "audio_duration_sec": "8.04",
+        "duration_verified_sec": 8.04,
+        "sample_rate": "24000",
+        "model_load_sec": "7.917351",
+        "peak_cuda_allocated_mib": "3345.82",
+        "sha256_provider": "055589a66b388c3751bceffd1c7d64ffbb9f1a7573c070690d2aabead99fd14a"
+      },
+      "duration_sec": 8.04,
+      "sample_rate": 24000,
+      "frames": 192960,
+      "peak_pcm16": 14631,
+      "bytes": 385964,
+      "sha256": "055589a66b388c3751bceffd1c7d64ffbb9f1a7573c070690d2aabead99fd14a"
+    },
+    "omnivoice": {
+      "generation_metrics": {
+        "generation_time_sec": "1.538671",
+        "audio_duration_sec": "6.890000",
+        "sample_rate": "24000",
+        "model": "k2-fsa/OmniVoice",
+        "frames": 165360,
+        "duration_verified_sec": 6.89
+      },
+      "duration_sec": 6.89,
+      "sample_rate": 24000,
+      "frames": 165360,
+      "peak_pcm16": 10867,
+      "bytes": 330764,
+      "sha256": "5d6e11150df718720688f0aa0a41892086ccc9199dfb6fbbe46c88f3cd9863f1"
+    }
+  },
+  "gpu_engines": 3,
+  "gpu_attribution": {
+    "xtts": {
+      "device": "cuda",
+      "observed_process_memory_mib": {
+        "2773862": 3060.0
+      },
+      "status": "PASS"
+    },
+    "chatterbox": {
+      "device": "cuda",
+      "observed_process_memory_mib": {
+        "2774044": 4254.0
+      },
+      "status": "PASS"
+    },
+    "omnivoice": {
+      "device": "cuda",
+      "observed_process_memory_mib": {
+        "2774208": 4928.0
+      },
+      "status": "PASS"
+    },
+    "piper": {
+      "device": "cpu",
+      "gpu_process_observed": false,
+      "status": "PASS"
+    }
+  }
+}

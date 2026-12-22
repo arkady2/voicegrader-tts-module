@@ -1,0 +1,14 @@
+{
+  "stage": "A07-A07-R3",
+  "result": "PASS",
+  "failure": null,
+  "qualified_workflow_reused": true,
+  "clean_images_used": true,
+  "s3_prefix": "a07",
+  "full_e2e_passed": true,
+  "existing_containers_unchanged": true,
+  "cleanup_passed": true,
+  "gpu_released": true,
+  "a07_closed": false,
+  "first_pass_5": "0/5"
+}

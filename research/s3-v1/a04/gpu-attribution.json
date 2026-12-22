@@ -1,0 +1,28 @@
+{
+  "xtts": {
+    "device": "cuda",
+    "observed_process_memory_mib": {
+      "2773862": 3060.0
+    },
+    "status": "PASS"
+  },
+  "chatterbox": {
+    "device": "cuda",
+    "observed_process_memory_mib": {
+      "2774044": 4254.0
+    },
+    "status": "PASS"
+  },
+  "omnivoice": {
+    "device": "cuda",
+    "observed_process_memory_mib": {
+      "2774208": 4928.0
+    },
+    "status": "PASS"
+  },
+  "piper": {
+    "device": "cpu",
+    "gpu_process_observed": false,
+    "status": "PASS"
+  }
+}

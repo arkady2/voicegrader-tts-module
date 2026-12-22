@@ -1,0 +1,40 @@
+{
+  "stage": "S3-V1-A06",
+  "revision": "R4",
+  "dynamic_scenarios": [
+    {
+      "scenario": "a06off",
+      "execution": "PASS",
+      "verification": "PASS"
+    },
+    {
+      "scenario": "a06on",
+      "execution": "PASS",
+      "verification": "PASS"
+    },
+    {
+      "scenario": "a06replay",
+      "execution": "PASS",
+      "verification": "PASS"
+    },
+    {
+      "scenario": "a06isolation",
+      "execution": "PASS",
+      "verification": "PASS"
+    },
+    {
+      "scenario": "a06failure",
+      "execution": "EXPECTED_FAILURE",
+      "verification": "PASS"
+    }
+  ],
+  "dynamic_scenarios_passed": 5,
+  "real_n8n": true,
+  "real_rest": true,
+  "real_minio": true,
+  "fixture_mode": true,
+  "gpu_used": false,
+  "legacy_execution": "NOT_RUN",
+  "stage_closed": false,
+  "first_pass_5": "0/5"
+}

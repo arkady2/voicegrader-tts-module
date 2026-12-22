@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "adapter_regression": "PASS",
+  "container_regression": "PASS",
+  "backward_compatibility": "PASS",
+  "synthesis_parameters_changed": false,
+  "num_step": 16,
+  "gpu_used_during_test": false,
+  "real_pipeline_reexecution": "PENDING",
+  "image": "voicegrader-rest:s3-v1-metrics-candidate",
+  "image_id": "sha256:14a2ea0109dd4e4c5a4ff796775095f408ebfa89a783d9baa159f5943832df9b",
+  "source_sha256": "df759b16e7f87470e2cc6c86dc30013522c54ac434805b7452356ee71e329d8a",
+  "first_pass_5": "0/5"
+}

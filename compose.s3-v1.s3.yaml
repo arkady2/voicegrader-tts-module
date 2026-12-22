@@ -1,0 +1,62 @@
+{
+  "services": {
+    "minio": {
+      "image": "voicegrader-minio:s3-v1-release",
+      "build": {
+        "context": "./infrastructure/minio",
+        "dockerfile": "Dockerfile"
+      },
+      "pull_policy": "never",
+      "restart": "no",
+      "environment": {
+        "MINIO_ROOT_USER": "${S3_ACCESS_KEY:?Set S3_ACCESS_KEY}",
+        "MINIO_ROOT_PASSWORD": "${S3_SECRET_KEY:?Set S3_SECRET_KEY}",
+        "MINIO_REGION_NAME": "${S3_REGION:-us-east-1}"
+      },
+      "volumes": [
+        "minio-data:/data"
+      ]
+    },
+    "minio-init": {
+      "image": "voicegrader-rest:s3-v1-release",
+      "pull_policy": "never",
+      "restart": "no",
+      "depends_on": {
+        "minio": {
+          "condition": "service_started"
+        }
+      },
+      "environment": {
+        "S3_ACCESS_KEY": "${S3_ACCESS_KEY:?Set S3_ACCESS_KEY}",
+        "S3_SECRET_KEY": "${S3_SECRET_KEY:?Set S3_SECRET_KEY}",
+        "S3_BUCKET": "${S3_BUCKET:-ttscompare}",
+        "S3_REGION": "${S3_REGION:-us-east-1}"
+      },
+      "entrypoint": [
+        "python",
+        "-c"
+      ],
+      "command": [
+        "\nimport os\nimport time\nimport boto3\nfrom botocore.config import Config\nfrom botocore.exceptions import ClientError\n\nregion = os.environ[\"S3_REGION\"]\nbucket = os.environ[\"S3_BUCKET\"]\n\nclient = boto3.client(\n    \"s3\",\n    endpoint_url=\"http://minio:9000\",\n    aws_access_key_id=os.environ[\"S3_ACCESS_KEY\"],\n    aws_secret_access_key=os.environ[\"S3_SECRET_KEY\"],\n    region_name=region,\n    config=Config(\n        connect_timeout=3,\n        read_timeout=3,\n        retries={\"max_attempts\": 1},\n        s3={\"addressing_style\": \"path\"}\n    )\n)\n\nfor attempt in range(60):\n    try:\n        try:\n            client.head_bucket(Bucket=bucket)\n        except ClientError as error:\n            code = error.response[\"Error\"][\"Code\"]\n            if code not in (\"404\", \"NoSuchBucket\", \"NotFound\"):\n                raise\n\n            arguments = {\"Bucket\": bucket}\n            if region != \"us-east-1\":\n                arguments[\"CreateBucketConfiguration\"] = {\n                    \"LocationConstraint\": region\n                }\n\n            client.create_bucket(**arguments)\n            client.head_bucket(Bucket=bucket)\n\n        print(\"PASS: local S3 bucket ready\", flush=True)\n        break\n\n    except Exception as error:\n        if attempt == 59:\n            raise RuntimeError(\n                \"Local S3 initialization failed: \"\n                + type(error).__name__\n            ) from None\n        time.sleep(2)\n"
+      ]
+    },
+    "ttscompare-rest": {
+      "environment": {
+        "S3_ACCESS_KEY": "${S3_ACCESS_KEY:?Set S3_ACCESS_KEY}",
+        "S3_SECRET_KEY": "${S3_SECRET_KEY:?Set S3_SECRET_KEY}",
+        "S3_BUCKET": "${S3_BUCKET:-ttscompare}",
+        "S3_REGION": "${S3_REGION:-us-east-1}",
+        "TTS_S3_ENABLED": "true",
+        "S3_ENDPOINT": "http://minio:9000"
+      },
+      "depends_on": {
+        "minio-init": {
+          "condition": "service_completed_successfully"
+        }
+      }
+    }
+  },
+  "volumes": {
+    "minio-data": {}
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "research/s3-v1/a04/RESULT.json",
+    "origin": "A04",
+    "original_sha256": "31e19759fe299586cbb10846dcdcbdfade29602ba1275a1c3d88ba8b818d5924",
+    "published_candidate_sha256": "31e19759fe299586cbb10846dcdcbdfade29602ba1275a1c3d88ba8b818d5924"
+  },
+  {
+    "file": "research/s3-v1/a04/generation-metrics.json",
+    "origin": "A04",
+    "original_sha256": "de7eac647a7399f0d6ad41990a6b7ed5a980867c7cf22d38ac6d4276ae87c009",
+    "published_candidate_sha256": "de7eac647a7399f0d6ad41990a6b7ed5a980867c7cf22d38ac6d4276ae87c009"
+  },
+  {
+    "file": "research/s3-v1/a04/gpu-attribution.json",
+    "origin": "A04",
+    "original_sha256": "07de1e05828549f2b81641b433abfc6a9b65c0f8f35b53128445e7177b6784be",
+    "published_candidate_sha256": "07de1e05828549f2b81641b433abfc6a9b65c0f8f35b53128445e7177b6784be"
+  },
+  {
+    "file": "research/s3-v1/a05/RESULT.json",
+    "origin": "A05",
+    "original_sha256": "7696cf963c887ad3fe4be08e651f13019a707a4fcb484bba4dd7b9239928ac7e",
+    "published_candidate_sha256": "f5deb4d6a64f9893f7cd41396f7c156468e9132b943f24293e16cd9b2297df35"
+  },
+  {
+    "file": "research/s3-v1/a05/regression-results.json",
+    "origin": "A05",
+    "original_sha256": "e2fbfb7079292feb488610040179368ccd8c3f9d642dfc1c027ee6eac27d3be7",
+    "published_candidate_sha256": "99d893b26e43efe3a9b5ea1bef890f73a0d204aee2b31f3b7abe502e014f21f4"
+  },
+  {
+    "file": "research/s3-v1/r4/RESULT.json",
+    "origin": "R4",
+    "original_sha256": "5cd71972888652f73a34249aa9c64a73cec8d1e26c8bf7298480fe86ffdfecee",
+    "published_candidate_sha256": "fdb054d960c8a42275d43c35d18604f030a521d4b34f433885558ee4e0ecf3f7"
+  },
+  {
+    "file": "research/s3-v1/r6/RESULT.json",
+    "origin": "R6",
+    "original_sha256": "409705fdda81071cf09033cdf1ae42bb0ac03dc8965978dae877d367bf5b7980",
+    "published_candidate_sha256": "52edc58ffc69249639e96d690107960e5765add59e53dbc6471e08eb02a4ef5e"
+  },
+  {
+    "file": "research/s3-v1/r8/RESULT.json",
+    "origin": "R8",
+    "original_sha256": "3e86aca7107cf768db9c43e058d23de3a90cbcfe32e918595375ec654670ee04",
+    "published_candidate_sha256": "3e86aca7107cf768db9c43e058d23de3a90cbcfe32e918595375ec654670ee04"
+  },
+  {
+    "file": "research/s3-v1/a02/RESULT.json",
+    "origin": "A02",
+    "original_sha256": "01b88ac9ae470b901b6ef15457f3670152b6cf858cd1c109c6120a87952b6ffa",
+    "published_candidate_sha256": "01b88ac9ae470b901b6ef15457f3670152b6cf858cd1c109c6120a87952b6ffa"
+  },
+  {
+    "file": "research/s3-v1/a02/compose-validation.json",
+    "origin": "A02",
+    "original_sha256": "75ff79b08cd833cc3ad67226765814cc2a89bffd2f727b3ddd153d7a0c3b32ce",
+    "published_candidate_sha256": "75ff79b08cd833cc3ad67226765814cc2a89bffd2f727b3ddd153d7a0c3b32ce"
+  }
+]

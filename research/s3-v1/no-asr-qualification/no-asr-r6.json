@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "legacy_direct_http": "PASS",
+  "real_rest_synthesis": "PASS",
+  "reference_transcript_in_request": false,
+  "s3_objects_verified": 4,
+  "audio_duration_seconds": 6.67,
+  "generation_metrics": {
+    "generation_time_sec": "0.366988",
+    "audio_duration_sec": "6.670000",
+    "sample_rate": "24000",
+    "model": "k2-fsa/OmniVoice",
+    "frames": 160080,
+    "duration_verified_sec": 6.67
+  },
+  "wav_sha256": "df3967e6c5af6c57db12bcc34f2ce9ff6ee2abe6bac6755cd8920d8cd82268b0"
+}

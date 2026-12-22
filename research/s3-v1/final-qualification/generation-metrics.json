@@ -1,0 +1,77 @@
+{
+  "piper": {
+    "audio_duration_s": 6.373877551020408,
+    "generation_metrics": {
+      "model": "pl_PL-gosia-medium",
+      "model_sha256": "38f66464240ed74f186e6b7dc13c6e3b22e023426299f25c2b3cc9dfa9373fbc",
+      "model_type": "piper-onnx",
+      "model_device": "cpu",
+      "language": "pl_PL",
+      "voice": "pl_PL-gosia-medium",
+      "speaker_wav_used": false,
+      "gpu_used": false,
+      "sample_rate": 22050,
+      "channels": 1,
+      "generation_time_sec": "0.274334",
+      "cpu_generation_sec": 8.424331,
+      "model_load_sec": 0.283033,
+      "process_peak_rss_mib": 261.19,
+      "audio_duration_sec": "6.373877551020408",
+      "duration_verified_sec": 6.373878,
+      "rtf": 0.04304,
+      "noise_scale": 0.667,
+      "length_scale": 1.0,
+      "noise_w_scale": 0.8,
+      "sha256_provider": "7752ce29e837c83749c932a145c7585519327bdc27ff70e2ecf1b80d31c96cd2"
+    },
+    "sha256": "7752ce29e837c83749c932a145c7585519327bdc27ff70e2ecf1b80d31c96cd2"
+  },
+  "xtts": {
+    "audio_duration_s": 8.821333333333333,
+    "generation_metrics": {
+      "model": "xtts_v2",
+      "generation_time_sec": "2.723681",
+      "audio_duration_sec": "8.821333",
+      "sample_rate": "24000",
+      "model_load_sec": "10.493642",
+      "peak_cuda_allocated_mib": "2041.05",
+      "duration_verified_sec": 8.821333
+    },
+    "sha256": "902e9a339e0d7249131cd4203a133da675aba511ab14b843ec193beccdc18b0b"
+  },
+  "chatterbox": {
+    "audio_duration_s": 6.92,
+    "generation_metrics": {
+      "model": "chatterbox-multilingual-v2",
+      "model_snapshot": "05e904af2b5c7f8e482687a9d7336c5c824467d9",
+      "language": "pl",
+      "voice": "Arek",
+      "watermark_enabled": false,
+      "watermark_implementation": "NoOpWatermarker",
+      "chinese_segmenter": "skipped_pl_only",
+      "generation_time_sec": "15.510264",
+      "audio_duration_sec": "6.92",
+      "duration_verified_sec": 6.92,
+      "sample_rate": "24000",
+      "model_load_sec": "7.635691",
+      "peak_cuda_allocated_mib": "3322.23",
+      "sha256_provider": "8fcd816eddc39e9dd11d34a77043717a09f040852bbbe5e40ec6f6ab9811f111"
+    },
+    "sha256": "8fcd816eddc39e9dd11d34a77043717a09f040852bbbe5e40ec6f6ab9811f111"
+  },
+  "omnivoice": {
+    "audio_duration_s": 7.07,
+    "generation_metrics": {
+      "generation_time_sec": "1.036466",
+      "audio_duration_sec": "7.070000",
+      "sample_rate": "24000",
+      "model": "k2-fsa/OmniVoice",
+      "peak_cuda_allocated_mib": "2362.578613",
+      "request_time_sec": "4.791920",
+      "gpu_used": "true",
+      "frames": 169680,
+      "duration_verified_sec": 7.07
+    },
+    "sha256": "4accf3398d75c819a12859773b2d3a2a721c3315ceef7c1194585d1ea0a7edbe"
+  }
+}

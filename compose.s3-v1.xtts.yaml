@@ -1,0 +1,67 @@
+{
+  "services": {
+    "xtts": {
+      "image": "voicegrader-xtts:s3-v1-release",
+      "build": {
+        "context": "./engines/xtts",
+        "dockerfile": "Dockerfile.s3-v1"
+      },
+      "pull_policy": "never",
+      "restart": "no",
+      "deploy": {
+        "resources": {
+          "reservations": {
+            "devices": [
+              {
+                "driver": "nvidia",
+                "device_ids": [
+                  "${TTS_GPU_DEVICE:-0}"
+                ],
+                "capabilities": [
+                  "gpu"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${TTS_XTTS_DIR:-./assets/models/xtts_v2}",
+          "target": "/models/xtts_v2",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "${TTS_REFERENCE_WAV:-./assets/voices/Arek.wav}",
+          "target": "/voices/Arek.wav",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "mem_limit": "${TTS_XTTS_RAM:-24g}",
+      "environment": {
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1",
+        "OMP_NUM_THREADS": "${TTS_CPU_THREADS:-4}",
+        "COQUI_TOS_AGREED": "${COQUI_TOS_AGREED:-0}"
+      }
+    },
+    "ttscompare-rest": {
+      "environment": {
+        "RLHF_XTTS_URL": "http://xtts:8100"
+      },
+      "depends_on": {
+        "xtts": {
+          "condition": "service_started"
+        }
+      }
+    }
+  }
+}

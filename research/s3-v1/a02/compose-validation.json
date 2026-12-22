@@ -1,0 +1,85 @@
+[
+  {
+    "scenario": "cpu",
+    "services": [
+      "piper",
+      "ttscompare-rest"
+    ],
+    "status": "PASS"
+  },
+  {
+    "scenario": "cpu-s3",
+    "services": [
+      "minio",
+      "minio-init",
+      "piper",
+      "ttscompare-rest"
+    ],
+    "status": "PASS"
+  },
+  {
+    "scenario": "xtts",
+    "services": [
+      "piper",
+      "ttscompare-rest",
+      "xtts"
+    ],
+    "status": "PASS"
+  },
+  {
+    "scenario": "chatterbox",
+    "services": [
+      "chatterbox",
+      "piper",
+      "ttscompare-rest"
+    ],
+    "status": "PASS"
+  },
+  {
+    "scenario": "omnivoice",
+    "services": [
+      "omnivoice",
+      "piper",
+      "ttscompare-rest"
+    ],
+    "status": "PASS"
+  },
+  {
+    "scenario": "four-engines",
+    "services": [
+      "chatterbox",
+      "omnivoice",
+      "piper",
+      "ttscompare-rest",
+      "xtts"
+    ],
+    "status": "PASS"
+  },
+  {
+    "scenario": "four-engines-s3",
+    "services": [
+      "chatterbox",
+      "minio",
+      "minio-init",
+      "omnivoice",
+      "piper",
+      "ttscompare-rest",
+      "xtts"
+    ],
+    "status": "PASS"
+  },
+  {
+    "scenario": "all",
+    "services": [
+      "chatterbox",
+      "minio",
+      "minio-init",
+      "n8n",
+      "omnivoice",
+      "piper",
+      "ttscompare-rest",
+      "xtts"
+    ],
+    "status": "PASS"
+  }
+]

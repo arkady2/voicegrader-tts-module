@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "clean_source_builds": 6,
+  "build_cache_used": false,
+  "application_runtime_imports": 5,
+  "minio_version_check": "PASS",
+  "gpu_used": false,
+  "existing_release_images_unchanged": true,
+  "real_synthesis_on_clean_images": "PENDING",
+  "bitwise_reproducibility_verified": false,
+  "a07_closed": false,
+  "first_pass_5": "0/5"
+}

@@ -1,0 +1,35 @@
+{
+  "services": {
+    "n8n": {
+      "image": "n8nio/n8n:2.26.5",
+      "restart": "no",
+      "ports": [
+        "127.0.0.1:${TTS_N8N_PORT:-5678}:5678"
+      ],
+      "environment": {
+        "N8N_DIAGNOSTICS_ENABLED": "false",
+        "N8N_VERSION_NOTIFICATIONS_ENABLED": "false"
+      },
+      "volumes": [
+        "n8n-data:/home/node/.n8n",
+        {
+          "type": "bind",
+          "source": "./orchestration/n8n",
+          "target": "/workflows",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "depends_on": {
+        "ttscompare-rest": {
+          "condition": "service_started"
+        }
+      }
+    }
+  },
+  "volumes": {
+    "n8n-data": {}
+  }
+}
