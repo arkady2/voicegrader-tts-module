@@ -35,20 +35,42 @@ OMNIVOICE_SPEED = float(os.getenv("OMNIVOICE_SPEED", "1.0"))
 OMNIVOICE_SAMPLE_RATE = int(os.getenv("OMNIVOICE_SAMPLE_RATE", "24000"))
 
 S3_ENDPOINT = os.getenv("S3_ENDPOINT", "http://minio:9000")
-S3_ACCESS_KEY = os.getenv("S3_ACCESS_KEY", "minioadmin")
-S3_SECRET_KEY = os.getenv("S3_SECRET_KEY", "minioadmin")
+S3_ACCESS_KEY = os.getenv("S3_ACCESS_KEY")
+S3_SECRET_KEY = os.getenv("S3_SECRET_KEY")
 S3_BUCKET = os.getenv("S3_BUCKET", "caise-voicemed")
 
 app = FastAPI(title=f"VoiceMed Real TTS Adapter - {ENGINE_DISPLAY_NAME}", version="0.3.0")
 
-s3 = boto3.client(
-    "s3",
-    endpoint_url=S3_ENDPOINT,
-    aws_access_key_id=S3_ACCESS_KEY,
-    aws_secret_access_key=S3_SECRET_KEY,
-    config=Config(signature_version="s3v4"),
-    region_name="us-east-1",
-)
+def _create_s3_client_with_explicit_credentials(*args, **kwargs):
+    credentials = (
+        kwargs.get("aws_access_key_id"),
+        kwargs.get("aws_secret_access_key"),
+    )
+    if not all(
+        isinstance(value, str) and value.strip()
+        for value in credentials
+    ):
+        raise RuntimeError(
+            "Explicit S3 credentials are required"
+        )
+    return boto3.client(*args, **kwargs)
+
+
+s3 = None
+if all(isinstance(v, str) and v.strip() for v in (S3_ACCESS_KEY, S3_SECRET_KEY)):
+    s3 = _create_s3_client_with_explicit_credentials(
+        "s3",
+        endpoint_url=S3_ENDPOINT,
+        aws_access_key_id=S3_ACCESS_KEY,
+        aws_secret_access_key=S3_SECRET_KEY,
+        config=Config(signature_version="s3v4"),
+        region_name="us-east-1",
+    )
+
+def _require_s3_client():
+    if s3 is None:
+        raise HTTPException(status_code=503, detail="Explicit S3 credentials are required")
+    return s3
 
 _model = None
 _model_loaded_at: Optional[float] = None
@@ -100,12 +122,12 @@ def parse_output_prefix(prefix: str) -> str:
 
 def upload_file(path: Path, key: str, content_type: str) -> None:
     with path.open("rb") as file_obj:
-        s3.put_object(Bucket=S3_BUCKET, Key=key, Body=file_obj, ContentType=content_type)
+        _require_s3_client().put_object(Bucket=S3_BUCKET, Key=key, Body=file_obj, ContentType=content_type)
 
 
 def upload_json(key: str, payload: Any) -> None:
     data = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
-    s3.put_object(
+    _require_s3_client().put_object(
         Bucket=S3_BUCKET,
         Key=key,
         Body=data,
@@ -316,6 +338,7 @@ async def warmup() -> Dict[str, Any]:
 
 @app.post("/tts/generate")
 async def generate_tts(payload: TTSGenerateRequest) -> Dict[str, Any]:
+    _require_s3_client()
     if payload.engine != ENGINE_NAME:
         raise HTTPException(
             status_code=400,
