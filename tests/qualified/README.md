@@ -1,17 +1,11 @@
 # Qualified integration tests
 
-Original test implementations are preserved byte-for-byte.
+## Active REST-V1 regression
 
-The manifest records source provenance and SHA256.
+`REST_TEST_URL=http://127.0.0.1:8080 python3 tests/qualified/rest-regression/regression_rest_v1.py`
 
-Runtime contracts list candidate environment variables and absolute path literals.
+Set the URL to an isolated running REST instance with a configured real Piper engine. This test submits jobs and validates WAV and ZIP integrity, invalid requests, replay, conflicts and isolation. Runtime qualification passed in A05-H-R2.
 
-These programs are integration harnesses, not independent pytest unit tests.
+## Historical tests
 
-They require appropriate services, environment configuration, evidence directories and fixtures.
-
-Original tests were executed in A04, A05 and A06. A07-A03 performs syntax and integrity checks only.
-
-Real portable execution has passed on the qualification host. The final qualification evidence and reference transcript regression are available in [final qualification](../../research/s3-v1/final-qualification/README.md). A standalone reusable full-system qualification runner is not included in this package.
-
-Private audio fixtures are not distributed.
+Other preserved harnesses originate from earlier S3-V1 qualification. They are historical evidence and are not the active REST-V1 regression suite. Some require object storage or private fixtures. Their original source hashes are retained.

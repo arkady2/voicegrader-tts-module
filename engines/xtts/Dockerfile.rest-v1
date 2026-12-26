@@ -22,8 +22,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-COPY constraints.s3-v1.txt /tmp/constraints.s3-v1.txt
-ENV PIP_CONSTRAINT=/tmp/constraints.s3-v1.txt
+COPY constraints.rest-v1.txt /tmp/constraints.rest-v1.txt
+ENV PIP_CONSTRAINT=/tmp/constraints.rest-v1.txt
 
 RUN python3.10 -m pip install --upgrade pip setuptools wheel && \
     python3.10 -m pip install -r requirements.txt

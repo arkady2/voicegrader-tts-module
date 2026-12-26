@@ -1,51 +1,28 @@
 # Experimental methodology
 
-## Scope and environment
+## Scope
 
-TTSCompare integrates Piper, XTTS, Chatterbox and OmniVoice through an asynchronous REST interface with optional S3 publication.
+Four real engines were evaluated through REST on the laboratory host. Piper used CPU; XTTS, Chatterbox and OmniVoice used an NVIDIA H100.
 
-A04 used an NVIDIA H100. Piper performed CPU synthesis; the remaining three engines performed GPU synthesis.
+## Observed synthesis results
 
-## A04: actual synthesis
+| Engine | Generation (s) | Audio (s) | RTF | Peak CUDA allocated (MiB) |
+|---|---:|---:|---:|---:|
+| piper | 0.143058 | 3.471383 | 0.041211 | CPU |
+| xtts | 2.085307 | 5.888000 | 0.354162 | 2007.93 |
+| chatterbox | 14.753398 | 3.200000 | 4.610437 | 3258.22 |
+| omnivoice | 1.228822 | 3.300000 | 0.372370 | 2362.578613 |
 
-Four engines successfully generated audio. Verification covered WAV structure, archive integrity, SHA256, REST and S3 binary equality, generation duration, audio duration and GPU attribution.
+RTF is generation duration divided by audio duration. Peak CUDA allocation is not total device memory usage.
 
-Real-time factor is generation duration divided by generated audio duration.
+The four-engine job completed successfully. WAV structure, ZIP integrity and SHA256 were verified.
 
-The original structured measurements are preserved in research/s3-v1/a04.
+## Regression and integration
 
-These are individual experimental observations, not statistical performance guarantees.
-
-## A05: regression
-
-Eleven scenarios covered disabled and enabled S3, unavailable storage, invalid credentials, missing buckets, false completion prevention, idempotency, job isolation, engine failure, binary integrity and REST compatibility.
-
-Actual REST and MinIO services were used with stored audio fixtures. No new GPU synthesis was performed.
-
-## A06: workflow integration
-
-R4 verified five n8n integration scenarios.
-
-R6 verified the unchanged laboratory workflow against controlled HTTP endpoints using previously generated WAV files.
-
-R8 verified two independent executions of the portable workflow, distinct request and job identifiers, eight S3 objects and preservation of previous results.
-
-These experiments used stored audio fixtures.
-
-## A07: portable release
-
-A02 verified eight Compose configurations and 38 model files across five model groups.
-
-A03 preserves original test programs and selected structured evidence.
-
-Clean source builds of six images and actual portable end-to-end synthesis passed on the qualification host. The final run verified four real TTS engines, ten MinIO objects and REST, n8n and S3 archive equality. See [final qualification](../../research/s3-v1/final-qualification/README.md). Historical experiments remain separate from this final run.
+REST regression covered invalid requests, idempotency, conflicts, job isolation, archive integrity and engine failure. Central REST and direct four-engine n8n integrations passed. The reusable REST regression was executed against actual REST and Piper services.
 
 ## Limitations
 
-Minimum GPU memory, statistical variability, concurrent capacity and cross-platform performance have not been established.
+These are individual observations, not statistical benchmarks. Minimum hardware requirements, concurrent capacity, independent deployment and cross-platform performance remain unverified. Private recordings and model weights are excluded.
 
-The observed dependency inventory is not a complete transitive or wheel-hash lock.
-
-Raw experimental evidence remains in external evidence storage. Selected repository evidence has SHA256 provenance and may contain sanitized metadata.
-
-Private recordings and model weights are excluded.
+Structured source measurements: [manifest.json](../../research/rest-v1/manifest.json).

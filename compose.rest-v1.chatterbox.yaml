@@ -1,10 +1,10 @@
 {
   "services": {
-    "xtts": {
-      "image": "voicegrader-xtts:s3-v1-release",
+    "chatterbox": {
+      "image": "voicegrader-chatterbox:rest-v1-release",
       "build": {
-        "context": "./engines/xtts",
-        "dockerfile": "Dockerfile.s3-v1"
+        "context": "./engines/chatterbox",
+        "dockerfile": "Dockerfile.rest-v1"
       },
       "pull_policy": "never",
       "restart": "no",
@@ -28,8 +28,8 @@
       "volumes": [
         {
           "type": "bind",
-          "source": "${TTS_XTTS_DIR:-./assets/models/xtts_v2}",
-          "target": "/models/xtts_v2",
+          "source": "${TTS_HF_DIR:-./assets/hf}",
+          "target": "/hf",
           "read_only": true,
           "bind": {
             "create_host_path": false
@@ -45,20 +45,20 @@
           }
         }
       ],
-      "mem_limit": "${TTS_XTTS_RAM:-24g}",
+      "mem_limit": "${TTS_CHATTERBOX_RAM:-32g}",
       "environment": {
         "HF_HUB_OFFLINE": "1",
         "TRANSFORMERS_OFFLINE": "1",
         "OMP_NUM_THREADS": "${TTS_CPU_THREADS:-4}",
-        "COQUI_TOS_AGREED": "${COQUI_TOS_AGREED:-0}"
+        "CUDA_VISIBLE_DEVICES": "0"
       }
     },
     "ttscompare-rest": {
       "environment": {
-        "RLHF_XTTS_URL": "http://xtts:8100"
+        "RLHF_CHATTERBOX_URL": "http://chatterbox:8100"
       },
       "depends_on": {
-        "xtts": {
+        "chatterbox": {
           "condition": "service_started"
         }
       }

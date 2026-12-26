@@ -43,5 +43,10 @@
     "file": "tests/qualified/n8n-portable/rest_fixture.py",
     "origin": "R8",
     "sha256": "f6ee07af157437de08cc2c2d8b43ce63f70b93a51a7f53221a8acffa44ab7024"
+  },
+  {
+    "file": "tests/qualified/rest-regression/regression_rest_v1.py",
+    "origin": "REST-V1-A05-H-R2",
+    "sha256": "0ceb4423711996874f8d1112cd0955a4a94ecaa2f44954665e0e16ab58dce5d7"
   }
 ]

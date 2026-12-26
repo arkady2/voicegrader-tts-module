@@ -25,7 +25,11 @@ The operator must supply the reference recording and, for the supported OmniVoic
 | `orchestration/rest-release/` | Historical REST deployment artifacts; not the standalone build path |
 | `models/`, `tools/` | Model metadata and asset-management utilities |
 
-## Engine deployment
+## REST-V1 deployment
+
+The qualified REST-V1 configuration uses compose.rest-v1.yaml with engine-specific overlays and optional n8n integration. SQLite and local ZIP archives provide persistence without object storage. See [SoftwareX documentation](docs/softwarex/README.md).
+
+## Historical engine deployment configurations
 
 Two Compose configurations are included: `compose.engines.profiles.yaml` and `compose.engines.proxmox.yaml`. Both support individual engine selection. The former also defines an `all` profile. Published host ports in these files are bound to `127.0.0.1`; their mapped ports are `19805` (OmniVoice), `19864` (XTTS), `19867` (Chatterbox) and `19869` (Piper).
 
@@ -87,15 +91,9 @@ Errors use an `error` object with `code`, `message` and `retryable`. Typical res
 
 The REST implementation uses SQLite under `RLHF_POC_DATA` (default `/state`). The `jobs.payload` field stores the submitted JSON, **including synthesis text**; `job_events` records state changes. Completed ZIP archives are stored in the `archives/` subdirectory. The API sets a 24-hour archive expiry (`result_retention_seconds: 86400`) and rejects expired downloads, but the supplied REST code does **not** implement automatic physical deletion of ZIP files or SQLite records. No application-level authentication is implemented in this REST source. Network access must therefore be controlled by the deployment; do not expose the service directly to untrusted networks.
 
-## n8n workflow
+## n8n workflows
 
-The n8n path calls engine services directly and is separate from the REST job queue.
-
-| File | Purpose | Engine addresses | WAV checks |
-|---|---|---|---|
-| `orchestration/n8n/workflow-four-real-tts-cli.json` | Laboratory workflow | Host loopback: `8005`, `18764`, `18767`, `18769` | Checks for returned binary data; labels it `received_binary_unverified` |
-
-These addresses are environment-specific and differ from the host ports in the supplied Compose configurations (`19805`, `19864`, `19867`, `19869`). Importing the workflow alone does not configure network routing. The distributed workflow does not independently verify WAV structure. A separate validation workflow was used in laboratory testing but is not included in the current repository.
+Two independent integration paths are available: the direct four-engine laboratory workflow and the asynchronous REST workflow. See [n8n integration](docs/softwarex/N8N.md).
 
 ## Verification and release
 

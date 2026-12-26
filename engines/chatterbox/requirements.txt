@@ -3,8 +3,6 @@
 # The PyTorch base image already contains CUDA-enabled torch; pip will keep or align dependencies as needed.
 fastapi==0.115.6
 uvicorn[standard]==0.34.0
-boto3==1.35.90
-botocore==1.35.90
 pydantic==2.10.4
 soundfile==0.12.1
 numpy<2.0

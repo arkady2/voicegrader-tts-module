@@ -1,0 +1,13 @@
+# Observed direct dependency versions from qualified images.
+# Not a complete transitive or wheel-hash lock.
+fastapi==0.115.6
+huggingface-hub==0.36.2
+numpy==1.22.0
+pydantic==2.10.4
+safetensors==0.8.0
+soundfile==0.12.1
+torch==2.3.1+cu121
+torchaudio==2.3.1+cu121
+transformers==4.35.2
+tts==0.22.0
+uvicorn==0.34.0

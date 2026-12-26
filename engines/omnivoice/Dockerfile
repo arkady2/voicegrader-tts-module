@@ -29,7 +29,6 @@ RUN python3 -m pip install \
         omnivoice==0.2.0 \
         fastapi \
         "uvicorn[standard]" \
-        boto3 \
         soundfile \
         numpy
 

@@ -1,10 +1,10 @@
 {
   "services": {
     "omnivoice": {
-      "image": "voicegrader-omnivoice:s3-v1-release",
+      "image": "voicegrader-omnivoice:rest-v1-release",
       "build": {
         "context": "./engines/omnivoice",
-        "dockerfile": "Dockerfile.s3-v1"
+        "dockerfile": "Dockerfile.rest-v1"
       },
       "pull_policy": "never",
       "restart": "no",

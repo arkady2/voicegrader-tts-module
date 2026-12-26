@@ -18,8 +18,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         curl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY constraints.s3-v1.txt /tmp/constraints.s3-v1.txt
-ENV PIP_CONSTRAINT=/tmp/constraints.s3-v1.txt
+COPY constraints.rest-v1.txt /tmp/constraints.rest-v1.txt
+ENV PIP_CONSTRAINT=/tmp/constraints.rest-v1.txt
 
 RUN python3 -m pip install --upgrade pip setuptools wheel
 
@@ -32,7 +32,6 @@ RUN python3 -m pip install \
         omnivoice==0.2.0 \
         fastapi \
         "uvicorn[standard]" \
-        boto3 \
         soundfile \
         numpy
 

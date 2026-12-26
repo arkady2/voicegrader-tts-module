@@ -1,19 +1,11 @@
 # n8n integration
 
-The original workflow-four-real-tts-cli.json directly invokes four engine endpoints and retains historical laboratory addresses.
+## Direct engine workflow
 
-The portable workflow-rest-s3.json submits REST jobs, polls status, handles terminal failures and downloads the archive.
+`orchestration/n8n/workflow-four-real-tts-cli.json` invokes four engine HTTP endpoints. Historical laboratory addresses must be adapted to the deployment. Real execution received binary data from all four engines. This workflow does not independently validate WAV structure.
 
-Its default REST endpoint is http://ttscompare-rest:8000.
+## REST workflow
 
-The Configuration node controls the endpoint, request ID, language, formats and synthesis items.
+`orchestration/n8n/workflow-rest-v1.json` submits asynchronous jobs, polls status and downloads the ZIP archive. The default internal endpoint is http://ttscompare-rest:8000. Qualification verified binary archive integrity using the REST and Piper services.
 
-Empty request IDs are generated automatically. Explicit IDs support intentional replay.
-
-The REST service handles optional S3 publication. The workflow does not require S3 credentials.
-
-Qualification used n8n 2.26.5.
-
-The workflow checks archive byte length internally. External verification checks SHA256 and S3 equality.
-
-Two portable executions using stored WAV fixtures passed. A subsequent real portable execution using six clean-built images also passed, covering all four TTS engines, ten MinIO objects and binary archive equality. The final qualification used n8n 2.26.5.
+Both integration paths passed on the qualification host. No object storage service is required.

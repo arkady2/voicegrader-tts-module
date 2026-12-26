@@ -1,6 +1,6 @@
 {
-  "id": "ttscompareRestS3",
-  "name": "TTSCompare - REST and optional S3",
+  "id": "ttscompareRestV1",
+  "name": "TTSCompare - REST-V1",
   "active": false,
   "nodes": [
     {
@@ -24,7 +24,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "// TTSCompare configuration.\n// Change only this section for a different deployment.\n\nconst config = {\n  base_url: 'http://ttscompare-rest:8000',\n  request_id: '',\n  language: 'pl',\n  audio_format: 'wav',\n  archive_format: 'zip',\n  items: [\n    {\n      item_id: 'item-001',\n      engine: 'piper',\n      voice_id: 'pl_PL-gosia-medium',\n      text: 'Test integracji n8n i MinIO.'\n    }\n  ]\n};\n\nconst baseUrl = config.base_url.replace(/\\/+$/, '');\n\nif (!/^https?:\\/\\//i.test(baseUrl)) {\n  throw new Error('Invalid REST base URL');\n}\n\nif (!Array.isArray(config.items) || !config.items.length) {\n  throw new Error('At least one TTS item is required');\n}\n\nconst executionId = String($execution.id || '');\n\nif (!config.request_id && !executionId) {\n  throw new Error('Missing n8n execution ID');\n}\n\nconst requestId = config.request_id ||\n  'ttscompare-' + executionId + '-' + Date.now();\n\nreturn [{\n  json: {\n    base_url: baseUrl,\n    request: {\n      request_id: requestId,\n      language: config.language,\n      audio_format: config.audio_format,\n      archive_format: config.archive_format,\n      items: config.items\n    }\n  }\n}];"
+        "jsCode": "// TTSCompare configuration.\n// Change only this section for a different deployment.\n\nconst config = {\n  base_url: 'http://ttscompare-rest:8000',\n  request_id: '',\n  language: 'pl',\n  audio_format: 'wav',\n  archive_format: 'zip',\n  items: [\n    {\n      item_id: 'item-001',\n      engine: 'piper',\n      voice_id: 'pl_PL-gosia-medium',\n      text: 'Test integracji n8n i REST.'\n    }\n  ]\n};\n\nconst baseUrl = config.base_url.replace(/\\/+$/, '');\n\nif (!/^https?:\\/\\//i.test(baseUrl)) {\n  throw new Error('Invalid REST base URL');\n}\n\nif (!Array.isArray(config.items) || !config.items.length) {\n  throw new Error('At least one TTS item is required');\n}\n\nconst executionId = String($execution.id || '');\n\nif (!config.request_id && !executionId) {\n  throw new Error('Missing n8n execution ID');\n}\n\nconst requestId = config.request_id ||\n  'ttscompare-' + executionId + '-' + Date.now();\n\nreturn [{\n  json: {\n    base_url: baseUrl,\n    request: {\n      request_id: requestId,\n      language: config.language,\n      audio_format: config.audio_format,\n      archive_format: config.archive_format,\n      items: config.items\n    }\n  }\n}];"
       }
     },
     {
