@@ -1,5 +1,6 @@
 """VoiceGrader TTS REST v0.7: asynchronous real-engine synthesis jobs."""
 import hashlib
+import hmac
 import io
 import json
 import os
@@ -48,6 +49,23 @@ def db():
     c = sqlite3.connect(str(DB), timeout=20)
     c.row_factory = sqlite3.Row
     return c
+
+
+@app.middleware("http")
+async def service_auth(request: Request, call_next):
+    # Standalone deployments keep their original contract; RLHF sets this file.
+    if request.url.path != "/health" and "VOICEGRADER_BRIDGE_TOKEN_FILE" in os.environ:
+        try:
+            token = Path(os.environ["VOICEGRADER_BRIDGE_TOKEN_FILE"]).read_text().strip()
+            if len(token) != 64 or any(c not in "0123456789abcdef" for c in token):
+                raise ValueError("Invalid service credential")
+        except (OSError, ValueError):
+            return JSONResponse(status_code=503, content={"error": {
+                "code": "credential_unavailable", "message": "Service credential unavailable", "retryable": True}})
+        if not hmac.compare_digest(request.headers.get("authorization", "").encode(), ("Bearer " + token).encode()):
+            return JSONResponse(status_code=401, content={"error": {
+                "code": "unauthorized", "message": "Service authentication required", "retryable": False}})
+    return await call_next(request)
 
 
 def fail(code, message, http_status=422, retryable=False):
@@ -151,6 +169,7 @@ def process(jid):
             )
             result['real_tts_attempted'] = is_real
             result['real_tts'] = False
+            result['demo_mode'] = False
             result['engine_version'] = (
                 'REAL_OMNIVOICE_0.3.0'
                 if is_real_omni
@@ -219,6 +238,9 @@ def process(jid):
                     True,
                 )
 
+            if is_real and not reason and (not isinstance(real_metrics, dict) or real_metrics.get('voice_used') != item['voice_id']):
+                reason = ('voice_provenance_mismatch', 'Engine did not confirm the requested voice', False)
+
             if reason:
                 code, message, retry = reason
                 result.update(
@@ -239,6 +261,7 @@ def process(jid):
                     file=name,
                     real_tts=is_real,
                     generation_metrics=real_metrics if is_real else None,
+                    voice_used=real_metrics['voice_used'],
                     bytes=len(content),
                     sha256=hashlib.sha256(content).hexdigest(),
                     error=None

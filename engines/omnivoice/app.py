@@ -248,6 +248,8 @@ def synthesize_to_file(
         kwargs["language"] = language_id
     if not ref_audio and not instruct:
         ref_audio = OMNIVOICE_SPEAKER_WAV
+    reference_sha = None
+    voice_used = None
     if ref_audio:
         ref_path = Path(ref_audio)
         if not ref_text and ref_path.resolve() == Path(OMNIVOICE_SPEAKER_WAV).resolve():
@@ -258,6 +260,9 @@ def synthesize_to_file(
         if not isinstance(ref_text, str) or not ref_text.strip():
             raise ValueError("Reference transcript is required; automatic ASR is disabled")
         kwargs["ref_text"] = ref_text.strip()
+        reference_sha = sha256_file(ref_path)
+        if ref_path.resolve() == Path(OMNIVOICE_SPEAKER_WAV).resolve():
+            voice_used = "Arek"
     elif instruct:
         kwargs["instruct"] = instruct
 
@@ -269,6 +274,9 @@ def synthesize_to_file(
         torch.cuda.synchronize()
         peak_cuda_allocated_mib = torch.cuda.max_memory_allocated() / 1024**2
     elapsed_sec = time.perf_counter() - started
+
+    if reference_sha is not None and reference_sha != sha256_file(ref_path):
+        raise RuntimeError("Reference changed during synthesis")
 
     if not audio_list:
         raise RuntimeError("Model zwrócił pusty wynik audio.")
@@ -285,6 +293,9 @@ def synthesize_to_file(
         subtype="PCM_16",
     )
     info = audio_info(wav_path)
+    info["voice_used"] = voice_used
+    info["speaker_wav_sha256"] = reference_sha
+    info["ref_text_provided"] = bool(kwargs.get("ref_text"))
     info["peak_cuda_allocated_mib"] = peak_cuda_allocated_mib
     return elapsed_sec, info
 
@@ -480,4 +491,9 @@ async def generate_direct(req: DirectGenerateRequest) -> Response:
         "X-GPU-Used": "true",
         "X-Peak-CUDA-Allocated-MiB": f"{info['peak_cuda_allocated_mib']:.6f}",
     }
+    if info.get("voice_used"):
+        headers["X-Voice"] = info["voice_used"]
+    if info.get("speaker_wav_sha256"):
+        headers["X-Speaker-Wav-SHA256"] = info["speaker_wav_sha256"]
+    headers["X-Ref-Text-Provided"] = str(info["ref_text_provided"]).lower()
     return Response(content=wav_bytes, media_type="audio/wav", headers=headers)

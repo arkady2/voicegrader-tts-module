@@ -1,0 +1,96 @@
+services:
+  tts-piper:
+    image: "${TTS_RLHF_PIPER_IMAGE:-voicegrader-piper:s3-v1-release}"
+    build: !reset null
+    pull_policy: never
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; h=json.load(urllib.request.urlopen('http://localhost:8100/health',timeout=3)); assert h['status']=='ok' and h['model_exists'] and h['config_exists']"]
+  tts-api:
+    image: "${TTS_RLHF_API_IMAGE:-voicegrader-rest:s3-v1-rlhf-0d6b69c4476e}"
+    build: !reset null
+    pull_policy: never
+    command: ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]
+    environment:
+      RLHF_PUBLIC_BASE_URL: ""
+      TTS_S3_ENABLED: "true"
+      S3_ENDPOINT: http://tts-minio:9000
+      S3_BUCKET: "${TTS_RLHF_S3_BUCKET:-ttscompare}"
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY: "${TTS_RLHF_S3_ACCESS_KEY:?required}"
+      S3_SECRET_KEY: "${TTS_RLHF_S3_SECRET_KEY:?required}"
+      TTS_S3_PREFIX: "${TTS_RLHF_S3_PREFIX:-tts/jobs}"
+    depends_on:
+      tts-minio-init:
+        condition: service_completed_successfully
+  tts-xtts:
+    image: "${TTS_RLHF_XTTS_IMAGE:-voicegrader-xtts:s3-v1-rlhf-0d6b69c4476e}"
+    build: !reset null
+    pull_policy: never
+  tts-chatterbox:
+    image: "${TTS_RLHF_CHATTERBOX_IMAGE:-voicegrader-chatterbox:s3-v1-rlhf-0d6b69c4476e}"
+    build: !reset null
+    pull_policy: never
+  tts-omnivoice:
+    image: "${TTS_RLHF_OMNIVOICE_IMAGE:-voicegrader-omnivoice:s3-v1-rlhf-0d6b69c4476e}"
+    build: !reset null
+    pull_policy: never
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HOME: /tmp/hf
+      OMNIVOICE_MODEL_ID: k2-fsa/OmniVoice
+      OMNIVOICE_DEVICE: cuda:0
+      OMNIVOICE_MODEL_PATH: /models/omnivoice/snapshots/c5fdb5ccb189668d56333f77ba2629f4cd7535f4
+      OMNIVOICE_SPEAKER_WAV: /voices/Arek.wav
+      OMNIVOICE_REF_TEXT: ""
+      OMNIVOICE_REF_TEXT_FILE: /voices/Arek.txt
+      OMNIVOICE_PRELOAD_MODEL: "false"
+      OMNIVOICE_NUM_STEP: "32"
+      OMNIVOICE_SPEED: "1.0"
+    volumes: !override
+      - ./_data/tts/hf/hub/models--k2-fsa--OmniVoice:/models/omnivoice:ro
+      - ./_data/tts/reference_voices:/voices:ro
+  tts-minio:
+    image: "${TTS_RLHF_MINIO_IMAGE:-voicegrader-minio:s3-v1-release}"
+    pull_policy: never
+    environment:
+      MINIO_ROOT_USER: "${TTS_RLHF_S3_ACCESS_KEY:?required}"
+      MINIO_ROOT_PASSWORD: "${TTS_RLHF_S3_SECRET_KEY:?required}"
+    volumes:
+      - tts_minio_data:/data
+    restart: unless-stopped
+  tts-minio-init:
+    image: "${TTS_RLHF_API_IMAGE:-voicegrader-rest:s3-v1-rlhf-0d6b69c4476e}"
+    pull_policy: never
+    depends_on:
+      tts-minio:
+        condition: service_started
+    environment:
+      S3_ENDPOINT: http://tts-minio:9000
+      S3_BUCKET: "${TTS_RLHF_S3_BUCKET:-ttscompare}"
+      S3_ACCESS_KEY: "${TTS_RLHF_S3_ACCESS_KEY:?required}"
+      S3_SECRET_KEY: "${TTS_RLHF_S3_SECRET_KEY:?required}"
+    entrypoint: ["python", "-c"]
+    command:
+      - |
+        import os,time,boto3
+        from botocore.config import Config
+        from botocore.exceptions import ClientError
+        c=boto3.client("s3",endpoint_url=os.environ["S3_ENDPOINT"],aws_access_key_id=os.environ["S3_ACCESS_KEY"],aws_secret_access_key=os.environ["S3_SECRET_KEY"],region_name="us-east-1",config=Config(connect_timeout=3,read_timeout=3,retries={"max_attempts":1},s3={"addressing_style":"path"}))
+        for i in range(60):
+            try:
+                try:
+                    c.head_bucket(Bucket=os.environ["S3_BUCKET"])
+                except ClientError as error:
+                    if error.response["Error"]["Code"] not in ("404","NoSuchBucket","NotFound"):
+                        raise
+                    c.create_bucket(Bucket=os.environ["S3_BUCKET"])
+                print("PASS: bucket ready")
+                break
+            except Exception:
+                if i==59:
+                    raise
+                time.sleep(2)
+    restart: "no"
+volumes:
+  tts_minio_data: {}
