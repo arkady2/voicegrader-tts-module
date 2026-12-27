@@ -47,7 +47,7 @@
       ],
       "environment": {
         "RLHF_POC_DATA": "/state",
-        "RLHF_PUBLIC_BASE_URL": "${TTS_PUBLIC_BASE_URL:-http://ttscompare-rest:8000}",
+        "RLHF_PUBLIC_BASE_URL": "${TTS_PUBLIC_BASE_URL-http://ttscompare-rest:8000}",
         "RLHF_PIPER_URL": "http://piper:8100",
         "RLHF_OMNIVOICE_URL": "",
         "RLHF_XTTS_URL": "",

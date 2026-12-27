@@ -32,6 +32,9 @@ def generate(url: str, text: str):
 
             audio = response.read(MAX_WAV + 1)
             metrics = {
+                "voice_used": response.headers.get("X-Voice"),
+                "speaker_wav_sha256": response.headers.get("X-Speaker-Wav-SHA256"),
+                "ref_text_provided": response.headers.get("X-Ref-Text-Provided") == "true",
                 "generation_time_sec": response.headers.get(
                     "X-Generation-Time-Sec"
                 ),
@@ -44,6 +47,11 @@ def generate(url: str, text: str):
                 "request_time_sec": response.headers.get("X-Request-Time-Sec"),
                 "gpu_used": response.headers.get("X-GPU-Used"),
             }
+            if metrics["voice_used"] != "Arek" or not metrics["ref_text_provided"]:
+                raise ValueError("Engine did not confirm requested reference")
+            digest = metrics["speaker_wav_sha256"]
+            if not digest or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                raise ValueError("Missing or invalid reference voice checksum")
     except urllib.error.HTTPError as exc:
         raise RuntimeError(
             f"OmniVoice returned HTTP {exc.code}"

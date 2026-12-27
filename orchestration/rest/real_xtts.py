@@ -29,6 +29,8 @@ def generate(base_url, text):
                 raise ValueError("Unexpected XTTS content type")
 
             metrics = {
+                "voice_used": response.headers.get("X-Voice"),
+                "speaker_wav_sha256": response.headers.get("X-Speaker-Wav-SHA256"),
                 "model": response.headers.get("X-Model"),
                 "generation_time_sec": response.headers.get(
                     "X-Generation-Time-Sec"
@@ -47,6 +49,11 @@ def generate(base_url, text):
 
             data = response.read(MAX_WAV + 1)
 
+            if metrics["voice_used"] != "Arek":
+                raise ValueError("Engine did not confirm requested reference")
+            digest = metrics["speaker_wav_sha256"]
+            if not digest or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                raise ValueError("Missing or invalid reference voice checksum")
     except urllib.error.HTTPError as exc:
         raise RuntimeError(
             f"XTTS returned HTTP {exc.code}"

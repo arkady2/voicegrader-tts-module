@@ -59,6 +59,12 @@ def generate(base_url, text):
             if required("X-Language") != "pl":
                 raise ValueError("Unexpected language")
 
+            if required("X-Voice") != "Arek":
+                raise ValueError("Incorrect actual voice")
+            speaker_sha = required("X-Speaker-Wav-SHA256")
+            if len(speaker_sha) != 64 or any(c not in "0123456789abcdef" for c in speaker_sha):
+                raise ValueError("Missing or invalid reference voice checksum")
+
             model = required("X-Model")
             snapshot = required("X-Model-Snapshot")
             generation_sec = float(
@@ -124,6 +130,8 @@ def generate(base_url, text):
         "model_snapshot": snapshot,
         "language": "pl",
         "voice": "Arek",
+        "voice_used": "Arek",
+        "speaker_wav_sha256": speaker_sha,
         "watermark_enabled": False,
         "watermark_implementation": "NoOpWatermarker",
         "chinese_segmenter": "skipped_pl_only",

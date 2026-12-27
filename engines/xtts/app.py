@@ -1,6 +1,7 @@
 """Isolated TASK XTTS v2 HTTP provider. Direct WAV, no S3."""
 
 import io
+import hashlib
 import threading
 import time
 import wave
@@ -27,6 +28,7 @@ app = FastAPI(
 lock = threading.Lock()
 model = None
 conditioning = None
+voice_sha = None
 load_sec = None
 
 
@@ -37,7 +39,7 @@ class GenerateRequest(BaseModel):
 
 
 def ensure_model():
-    global model, conditioning, load_sec
+    global model, conditioning, load_sec, voice_sha
 
     if model is not None:
         return
@@ -66,11 +68,15 @@ def ensure_model():
     instance.cuda()
     instance.eval()
 
+    reference_sha = hashlib.sha256(Path(VOICE).read_bytes()).hexdigest()
     with torch.inference_mode():
         cond = instance.get_conditioning_latents(
             audio_path=[VOICE]
         )
 
+    if reference_sha != hashlib.sha256(Path(VOICE).read_bytes()).hexdigest():
+        raise RuntimeError('Reference changed during conditioning')
+    voice_sha = reference_sha
     model = instance
     conditioning = cond
     load_sec = time.perf_counter() - t0
@@ -155,6 +161,8 @@ def generate(req: GenerateRequest):
                 headers={
                     "X-Engine": "xtts",
                     "X-Model": "xtts_v2",
+                    "X-Voice": "Arek",
+                    "X-Speaker-Wav-SHA256": voice_sha,
                     "X-Sample-Rate": "24000",
                     "X-Audio-Duration-Sec": f"{duration:.6f}",
                     "X-Generation-Time-Sec": f"{generation_sec:.6f}",

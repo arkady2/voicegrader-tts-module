@@ -168,6 +168,7 @@ def generate(req: GenerateRequest):
 
             start = time.perf_counter()
 
+            reference_sha = hashlib.sha256(Path(VOICE).read_bytes()).hexdigest()
             with torch.inference_mode():
                 result = model.generate(
                     req.text,
@@ -175,6 +176,8 @@ def generate(req: GenerateRequest):
                     audio_prompt_path=VOICE
                 )
 
+            if reference_sha != hashlib.sha256(Path(VOICE).read_bytes()).hexdigest():
+                raise RuntimeError("Reference changed during synthesis")
             torch.cuda.synchronize()
 
             generation_seconds = (
@@ -241,6 +244,7 @@ def generate(req: GenerateRequest):
                     "X-Model": "chatterbox-multilingual-v2",
                     "X-Language": "pl",
                     "X-Voice": "Arek",
+                    "X-Speaker-Wav-SHA256": reference_sha,
                     "X-Watermark-Enabled": "false",
                     "X-Model-Snapshot": MODEL_DIR.name,
                     "X-Sample-Rate": str(sample_rate),

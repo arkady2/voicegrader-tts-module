@@ -62,6 +62,9 @@ def generate(base_url, text):
             if required("X-Model") != MODEL:
                 raise ValueError("Incorrect model")
 
+            if required("X-Voice") != MODEL:
+                raise ValueError("Incorrect actual voice")
+
             if required("X-Model-SHA256") != MODEL_SHA:
                 raise ValueError("Incorrect ONNX checksum")
 
@@ -147,6 +150,7 @@ def generate(base_url, text):
         "model_device": "cpu",
         "language": "pl_PL",
         "voice": MODEL,
+        "voice_used": MODEL,
         "speaker_wav_used": False,
         "gpu_used": False,
         "sample_rate": sample_rate,

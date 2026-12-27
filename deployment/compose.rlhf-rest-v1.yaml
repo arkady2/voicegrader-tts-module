@@ -1,0 +1,43 @@
+services:
+  tts-piper:
+    image: "${TTS_RLHF_PIPER_IMAGE:-voicegrader-piper:rest-v1-q-357de8dd2ae3}"
+    build: !reset null
+    pull_policy: never
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; h=json.load(urllib.request.urlopen('http://localhost:8100/health',timeout=3)); assert h['status']=='ok' and h['model_exists'] and h['config_exists']"]
+  tts-api:
+    image: "${TTS_RLHF_API_IMAGE:-voicegrader-rest:rest-v1-rlhf-0d6b69c4476e}"
+    build: !reset null
+    pull_policy: never
+    command: ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]
+    environment:
+      RLHF_PUBLIC_BASE_URL: ""
+      TTS_S3_ENABLED: "false"
+  tts-xtts:
+    image: "${TTS_RLHF_XTTS_IMAGE:-voicegrader-xtts:rest-v1-rlhf-0d6b69c4476e}"
+    build: !reset null
+    pull_policy: never
+  tts-chatterbox:
+    image: "${TTS_RLHF_CHATTERBOX_IMAGE:-voicegrader-chatterbox:rest-v1-rlhf-0d6b69c4476e}"
+    build: !reset null
+    pull_policy: never
+  tts-omnivoice:
+    image: "${TTS_RLHF_OMNIVOICE_IMAGE:-voicegrader-omnivoice:rest-v1-rlhf-0d6b69c4476e}"
+    build: !reset null
+    pull_policy: never
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HOME: /tmp/hf
+      OMNIVOICE_MODEL_ID: k2-fsa/OmniVoice
+      OMNIVOICE_DEVICE: cuda:0
+      OMNIVOICE_MODEL_PATH: /models/omnivoice/snapshots/c5fdb5ccb189668d56333f77ba2629f4cd7535f4
+      OMNIVOICE_SPEAKER_WAV: /voices/Arek.wav
+      OMNIVOICE_REF_TEXT: ""
+      OMNIVOICE_REF_TEXT_FILE: /voices/Arek.txt
+      OMNIVOICE_PRELOAD_MODEL: "false"
+      OMNIVOICE_NUM_STEP: "32"
+      OMNIVOICE_SPEED: "1.0"
+    volumes: !override
+      - ./_data/tts/hf/hub/models--k2-fsa--OmniVoice:/models/omnivoice:ro
+      - ./_data/tts/reference_voices:/voices:ro
