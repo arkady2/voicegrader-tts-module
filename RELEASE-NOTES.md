@@ -1,3 +1,11 @@
+# REST-V1-RLHF
+
+REST-V1-RLHF: four real jobs through the unchanged RLHF LocalProvider; 0 S3 objects verified. Parent Compose merge verified. Full live parent deployment, fresh-host asset acquisition and clean full-source integration rebuild NOT verified. License review deferred.
+
+Documentation-only successor to b72b77eda1870fa43881063377e4f8b9df25e9de.
+
+## Historical standalone documentation
+
 # VoiceGrader — TTS Module Source Release
 
 Release date: 2026-11-23

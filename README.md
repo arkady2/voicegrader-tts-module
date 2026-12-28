@@ -1,4 +1,21 @@
-# VoiceGrader — Text-to-Speech Module
+# REST-V1-RLHF
+
+REST-V1-RLHF: four real jobs through the unchanged RLHF LocalProvider; 0 S3 objects verified. Parent Compose merge verified. Full live parent deployment, fresh-host asset acquisition and clean full-source integration rebuild NOT verified. License review deferred.
+
+Storage: SQLite and ZIP without object storage. Parent commit: e69d518d689671e10cfea1289e41836fa8ff7d4c.
+
+- [Installation](docs/softwarex/INSTALLATION.md)
+- [Integration](deployment/RLHF-COMPATIBILITY.md)
+- [API](docs/softwarex/REST.md)
+- [Storage](docs/softwarex/STORAGE.md)
+- [Compatibility](COMPATIBILITY.md)
+- [Comparison](COMPARISON.md)
+- [Experiments](docs/softwarex/EXPERIMENTS.md)
+- [Reproduction](docs/softwarex/REPRODUCIBILITY.md)
+
+Source integrity: sha256sum -c SHA256SUMS.rest-v1.
+
+## Standalone reference
 
 This repository contains the TTS component of VoiceGrader, a pipeline for speech resynthesis and RLHF-based ASR fine-tuning. It integrates OmniVoice, XTTS v2, Chatterbox and Piper through engine HTTP services, an asynchronous REST API and an independent n8n workflow. Model weights and private reference recordings are not distributed.
 
@@ -89,7 +106,7 @@ Errors use an `error` object with `code`, `message` and `retryable`. Typical res
 
 ### Storage and access
 
-The REST implementation uses SQLite under `RLHF_POC_DATA` (default `/state`). The `jobs.payload` field stores the submitted JSON, **including synthesis text**; `job_events` records state changes. Completed ZIP archives are stored in the `archives/` subdirectory. The API sets a 24-hour archive expiry (`result_retention_seconds: 86400`) and rejects expired downloads, but the supplied REST code does **not** implement automatic physical deletion of ZIP files or SQLite records. No application-level authentication is implemented in this REST source. Network access must therefore be controlled by the deployment; do not expose the service directly to untrusted networks.
+The REST implementation uses SQLite under `RLHF_POC_DATA` (default `/state`). The `jobs.payload` field stores the submitted JSON, **including synthesis text**; `job_events` records state changes. Completed ZIP archives are stored in the `archives/` subdirectory. The API sets a 24-hour archive expiry (`result_retention_seconds: 86400`) and rejects expired downloads, but the supplied REST code does **not** implement automatic physical deletion of ZIP files or SQLite records. When VOICEGRADER_BRIDGE_TOKEN_FILE is configured, protected endpoints require Bearer authentication. Health is public. Invalid configured token file: 503; missing or wrong request token: 401. With no variable configured, standalone use has no application-level authentication. Restrict exposure and use TLS.
 
 ## n8n workflows
 

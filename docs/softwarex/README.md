@@ -1,11 +1,5 @@
-# SoftwareX REST-V1 documentation
+# SoftwareX — REST-V1-RLHF
 
-- [REST API](REST.md)
-- [Experimental methodology](EXPERIMENTS.md)
-- [n8n integration](N8N.md)
-- [Qualified tests](../../tests/qualified/README.md)
-- [Observed synthesis manifest](../../research/rest-v1/manifest.json)
+REST-V1-RLHF: four real jobs through the unchanged RLHF LocalProvider; 0 S3 objects verified. Parent Compose merge verified. Full live parent deployment, fresh-host asset acquisition and clean full-source integration rebuild NOT verified. License review deferred.
 
-Five application images were built and qualified on the laboratory host. Four real engines and both n8n integration paths passed. Independent fresh-host deployment and final licensing review remain unverified. No public release is implied.
-
-OmniVoice uses a supplied reference recording and matching transcript. Automatic ASR transcription is disabled.
+[Install](INSTALLATION.md) | [API](REST.md) | [Storage](STORAGE.md) | [Experiments](EXPERIMENTS.md) | [Reproduction](REPRODUCIBILITY.md) | [n8n](N8N.md) | [Evidence](../../research/rlhf-compat/qualification.json) | [License](../../LICENSE-REVIEW.md)
