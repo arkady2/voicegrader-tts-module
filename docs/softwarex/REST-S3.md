@@ -37,12 +37,8 @@ Failed S3 publication must not report a falsely completed job. Transactional rol
 
 The external verification harness checks SHA256 and binary equality.
 
-## Security
+## Security and integration
 
-REST has no application-level authentication.
+When VOICEGRADER_BRIDGE_TOKEN_FILE is configured, protected endpoints require Bearer authentication. Health is public. Invalid configured token file: 503; missing or wrong request token: 401. With no variable configured, standalone use has no application-level authentication. Restrict exposure and use TLS.
 
-Host-facing REST and n8n ports are bound to loopback by default.
-
-Production exposure requires authentication, authorization, TLS and network controls.
-
-Credentials must remain outside the repository.
+Relative archive URL; parent http://tts-api:8080. Successful real items carry voice_used, real_tts and demo_mode=false. Cloned voices include reference hash; OmniVoice includes ref_text_provided.

@@ -28,7 +28,7 @@ Use it with the original VoiceGrader compose.yaml, from the pinned parent commit
 
 Example configuration validation (no service start):
 
-    docker compose --project-directory "$VG_ROOT" -f "$VG_ROOT/compose.yaml" -f "$TTS_ROOT/deployment/compose.rlhf-s3-v1.yaml" --profile tts-xtts --profile tts-chatterbox --profile tts-omnivoice config
+    docker compose --project-directory "$VG_ROOT" -f "$VG_ROOT/compose.yaml" -f "$TTS_ROOT/deployment/compose.rlhf-s3-v1.yaml" --profile tts-xtts --profile tts-chatterbox --profile tts-omnivoice config --quiet
 
 Set VG_ROOT to the checked-out VoiceGrader repository and TTS_ROOT to this integration repository.
 
@@ -55,3 +55,5 @@ Never apply this overlay to a running shared environment without operator approv
 Do not restart or modify the existing RLHF/ASR/training workloads merely to validate configuration.
 
 The qualified scope is isolated real client E2E and static parent Compose validation, not live parent deployment.
+
+See [installation](../docs/softwarex/INSTALLATION.md). Never log resolved secrets.

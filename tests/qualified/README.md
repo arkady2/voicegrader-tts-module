@@ -1,3 +1,11 @@
+# Integration qualification
+
+S3-V1-RLHF: four real jobs through the unchanged RLHF LocalProvider; 16 S3 objects verified. Parent Compose merge verified. Full live parent deployment, fresh-host asset acquisition and clean full-source integration rebuild NOT verified. License review deferred.
+
+Original external harness and private fixtures not distributed. [Evidence](../../research/rlhf-compat/qualification.json).
+
+## Historical standalone documentation
+
 # Qualified integration tests
 
 Original test implementations are preserved byte-for-byte.

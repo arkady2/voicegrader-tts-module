@@ -1,3 +1,11 @@
+# S3-V1-RLHF
+
+S3-V1-RLHF: four real jobs through the unchanged RLHF LocalProvider; 16 S3 objects verified. Parent Compose merge verified. Full live parent deployment, fresh-host asset acquisition and clean full-source integration rebuild NOT verified. License review deferred.
+
+Documentation-only successor to c2f7c0be5ac0843423709fd06057250a89ff08d6.
+
+## Historical standalone documentation
+
 # VoiceGrader — TTS Module Source Release
 
 Release date: 2026-11-23

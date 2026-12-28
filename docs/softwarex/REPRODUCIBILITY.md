@@ -1,0 +1,5 @@
+# Reproduction
+
+S3-V1-RLHF: four real jobs through the unchanged RLHF LocalProvider; 16 S3 objects verified. Parent Compose merge verified. Full live parent deployment, fresh-host asset acquisition and clean full-source integration rebuild NOT verified. License review deferred.
+
+[Qualification](../../research/rlhf-compat/qualification.json) includes image IDs, metrics, WAV hashes and evidence digests, not the original external harness. On an isolated deployment check health 200, capabilities with token 200, without 401 when configured. Submit four independent single-engine jobs with unique request IDs; use Piper pl_PL-gosia-medium and Arek for the other engines. Poll to completed, verify one success, relative ZIP URL, bytes, SHA256, ZIP CRC, job/voice identity, real_tts, demo_mode=false, WAV PCM and reference hash; OmniVoice ref_text_provided. Verify four S3 objects per job, 16 total, including binary equality. Repeat through unchanged RLHF LocalProvider to verify actual client integration. Retain sanitized logs and metrics; no PASS until executed.

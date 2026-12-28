@@ -1,3 +1,9 @@
+# S3-V1-RLHF
+
+Corrected documentation, storage, authentication and reproducibility scope.
+
+## Historical standalone documentation
+
 # Changelog
 
 ## S3-V1

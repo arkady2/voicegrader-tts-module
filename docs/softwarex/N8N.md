@@ -1,3 +1,9 @@
+# n8n scope
+
+RLHF calls REST directly; no new n8n qualification for authenticated integration. Standalone workflows need separate token configuration and qualification.
+
+## Historical standalone documentation
+
 # n8n integration
 
 The original workflow-four-real-tts-cli.json directly invokes four engine endpoints and retains historical laboratory addresses.

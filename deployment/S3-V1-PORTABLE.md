@@ -1,3 +1,7 @@
+# Historical standalone S3 deployment
+
+See [current installation](../docs/softwarex/INSTALLATION.md).
+
 # TTSCompare S3 V1 portable deployment
 
 The base Compose configuration includes CPU Piper and REST.
@@ -39,7 +43,7 @@ The base configuration can instead use an independently configured S3
 endpoint. It does not initialize an external bucket.
 
 The host REST and n8n ports are bound to loopback.
-REST does not implement application-level authentication.
+When VOICEGRADER_BRIDGE_TOKEN_FILE is configured, protected endpoints require Bearer authentication. Health is public. Invalid configured token file: 503; missing or wrong request token: 401. With no variable configured, standalone use has no application-level authentication. Restrict exposure and use TLS.
 
 The n8n workflow is available at:
 

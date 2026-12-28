@@ -1,3 +1,18 @@
+# Current experiments
+
+S3-V1-RLHF: four real jobs through the unchanged RLHF LocalProvider; 16 S3 objects verified. Parent Compose merge verified. Full live parent deployment, fresh-host asset acquisition and clean full-source integration rebuild NOT verified. License review deferred.
+
+| Engine | Generation s | WAV s | RTF | Peak CUDA MiB |
+|---|---:|---:|---:|---:|
+| piper | 0.144500 | 4.063492 | 0.035561 | not reported |
+| xtts | 1.635315 | 4.266667 | 0.383277 | 2001.36 |
+| chatterbox | 14.587517 | 4.440000 | 3.285477 | 3277.99 |
+| omnivoice | 1.025398 | 4.140000 | 0.247681 | 2362.578613 |
+
+Piper CPU; other engines H100. RTF is generation/audio duration, not job latency. Both variants: 121 GPU samples, peak VRAM 10266 MiB, utilization 76%, no foreign processes sampled. Single observations, not a statistical benchmark. [Evidence](../../research/rlhf-compat/qualification.json).
+
+## Historical standalone documentation
+
 # Experimental methodology
 
 ## Scope and environment
